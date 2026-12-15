@@ -6,7 +6,8 @@
 :root {
   --canal: #17434D;      /* bleu du canal, couleur dominante */
   --canal-fonce: #0F2F37;
-  --croute: #D9A23C;     /* croûte dorée */
+  --croute: #D9A23C;     /* croûte dorée (décor, fonds sombres) */
+  --or-texte: #9A6A12;   /* doré lisible sur fond clair (contraste 4,7:1) */
   --beurre: #F5D98B;     /* feuilletage */
   --pierre: #EEF1EE;     /* pierre du quai, fond clair */
   --encre: #182628;
@@ -60,7 +61,7 @@ a { color: inherit; text-underline-offset: .18em; }
 .deroule { background: #fff; }
 .etapes { list-style: none; counter-reset: etape; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
 .etapes li { counter-increment: etape; position: relative; padding-top: 3.4rem; }
-.etapes li::before { content: counter(etape); position: absolute; top: 0; left: 0; font-family: var(--titre); font-size: 2.6rem; line-height: 1; color: var(--croute); }
+.etapes li::before { content: counter(etape); position: absolute; top: 0; left: 0; font-family: var(--titre); font-size: 2.6rem; line-height: 1; color: var(--or-texte); }
 .etapes p { margin: 0; color: #3A4A4C; }
 
 .jury > p, .jury .grille { max-width: var(--mesure); }
@@ -79,7 +80,7 @@ legend { font-family: var(--titre); font-size: 1.3rem; margin-bottom: .6rem; pad
 .champ { margin-bottom: 1.1rem; }
 label { display: block; font-weight: 600; }
 input[type=text], input[type=email], input[type=tel], input[type=password], input[type=number], textarea, select {
-  width: 100%; font: inherit; color: var(--encre); padding: .7rem .8rem; border: 2px solid #9FB0B0; border-radius: 6px; background: #fff; }
+  width: 100%; font: inherit; color: var(--encre); padding: .7rem .8rem; border: 2px solid #5E7173; border-radius: 6px; background: #fff; }
 input:hover, textarea:hover, select:hover { border-color: var(--canal); }
 input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--croute); outline-offset: 1px; border-color: var(--canal); }
 .champ--erreur input, .champ--erreur textarea { border-color: var(--cerise); }
@@ -104,7 +105,18 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .reglement ul { padding-left: 1.1rem; margin: 0; font-size: .97rem; }
 .reglement li { margin-bottom: .5rem; }
 .pied { padding: 2rem clamp(1rem, 4vw, 3rem); background: var(--canal); color: #C9D6D8; font-size: .95rem; }
-.pied p { margin: 0; }
+.pied p { margin: 0 0 .4rem; }
+.pied a { color: #fff; }
+.pied nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-bottom: .6rem; }
+.legal { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); background: #fff; }
+.legal > * { max-width: var(--mesure); }
+.legal h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.legal h2 { font-size: 1.4rem; margin-top: 2rem; }
+.legal .avertissement { border-left: 4px solid var(--croute); background: #FBF5E6; padding: .8rem 1rem; }
+.legal table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .97rem; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid #DDE3E2; }
+.evitement { position: absolute; left: -9999px; top: 0; background: var(--beurre); color: var(--encre); padding: .6rem 1rem; z-index: 10; }
+.evitement:focus { left: 1rem; top: 1rem; }
 
 @media (max-width: 860px) {
   .zone-inscription { grid-template-columns: 1fr; }
@@ -136,7 +148,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .tableau th, .tableau td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid #DDE3E2; vertical-align: top; }
 .tableau th { background: #F6F8F7; font-weight: 600; white-space: nowrap; }
 .tableau .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tableau tr.podium td:first-child { font-family: var(--titre); font-size: 1.3rem; color: var(--croute); }
+.tableau tr.podium td:first-child { font-family: var(--titre); font-size: 1.3rem; color: var(--or-texte); }
 .actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 .actions form { margin: 0; }
 .statut-ok { color: var(--vert); font-weight: 600; }

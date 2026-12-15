@@ -348,6 +348,25 @@ function entete(string $titre, string $classe = ''): void
         . '</head><body class="' . e($classe) . '">';
 }
 
+/** Bandeau et pied communs aux pages publiques. */
+function bandeau_public(): void
+{
+    echo '<a class="evitement" href="#contenu">Aller au contenu</a>'
+        . '<header class="bandeau"><a class="marque" href="./">Le Four du Canal</a>'
+        . '<a class="bandeau__lien" href="./#inscription">S\'inscrire</a></header>';
+}
+
+function pied_public(): void
+{
+    echo '<footer class="pied">'
+        . '<nav aria-label="Informations légales"><a href="mentions-legales.php">Mentions légales</a>'
+        . '<a href="confidentialite.php">Données personnelles</a>'
+        . '<a href="accessibilite.php">Accessibilité et sobriété</a>'
+        . '<a href="admin.php">Espace organisation</a></nav>'
+        . '<p>Le Four du Canal est une pâtisserie fictive, imaginée pour un cas pratique de formation. Site réalisé par MBx Com.</p>'
+        . '</footer>';
+}
+
 function pied(): void
 {
     echo '</body></html>';

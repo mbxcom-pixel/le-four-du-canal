@@ -41,6 +41,13 @@ Pourquoi Brevo : lors de la mise en ligne, les e-mails envoyés par la boîte de
 
 Ces règles sont des **hypothèses** de la note de cadrage, à confirmer avec la cliente.
 
+## RGPD, accessibilité et sobriété
+
+- **Pages légales** : `mentions-legales.php` (éditeur MBx Com, hébergeur O2Switch, Brevo, cookies) et `confidentialite.php` (9 rubriques : responsable, données et durées, destinataires, transferts hors UE, cookies, droits, sécurité, mineurs, mises à jour). Liens dans le pied de chaque page publique et depuis la case de consentement.
+- **Minimisation** : seules les données utiles au concours ; suppression 3 mois après ; le jury ne voit ni e-mail ni téléphone ; un seul cookie technique, donc pas de bandeau cookies.
+- **Accessibilité** (auto-évaluation RGAA, page `accessibilite.php`) : lien d'évitement, titres hiérarchisés, étiquettes et erreurs reliées aux champs, astérisques expliqués, contrastes ≥ 4,5:1, focus visible, animation coupée si l'utilisateur réduit les animations.
+- **Sobriété** (RGESN) : ≈ 65 Ko et 5 requêtes pour la page d'accueil, illustration vectorielle, polices WOFF2 hébergées sur place, aucun traceur ni bibliothèque JavaScript, compression et cache serveur (`.htaccess`). EcoIndex estimé ≈ 87/100 (A).
+
 ## Lancer le projet en local
 
 Prérequis : PHP 8.1 ou plus, avec l'extension `pdo_sqlite` (présente par défaut).

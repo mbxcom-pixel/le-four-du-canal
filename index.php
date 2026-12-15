@@ -91,12 +91,9 @@ function champ(string $nom, string $libelle, array $v, array $erreurs, string $t
 
 entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publique');
 ?>
-<header class="bandeau">
-  <a class="marque" href="./">Le Four du Canal</a>
-  <a class="bandeau__lien" href="#inscription">S'inscrire</a>
-</header>
+<?php bandeau_public(); ?>
 
-<main>
+<main id="contenu">
   <section class="ouverture">
     <div class="ouverture__texte">
       <h1>La galette des rois, revisitée par vous.</h1>
@@ -204,7 +201,7 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
           </div>
           <div class="case<?= isset($erreurs['accord']) ? ' champ--erreur' : '' ?>">
             <input type="checkbox" id="f-accord" name="accord" value="1" <?= !empty($_POST['accord']) ? 'checked' : '' ?> <?= isset($erreurs['accord']) ? 'aria-invalid="true" aria-describedby="f-accord-err"' : '' ?>>
-            <label for="f-accord">J'accepte le règlement ci-dessous et que mes coordonnées servent uniquement à l'organisation du concours. <span class="oblig" aria-hidden="true">*</span></label>
+            <label for="f-accord">J'accepte le règlement du concours et que mes coordonnées servent uniquement à l'organisation du concours (<a href="confidentialite.php">détails sur vos données</a>). <span class="oblig" aria-hidden="true">*</span></label>
             <?php if (isset($erreurs['accord'])): ?><p class="erreur" id="f-accord-err"><?= e($erreurs['accord']) ?></p><?php endif; ?>
           </div>
         </div>
@@ -218,7 +215,7 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
       <li>Concours gratuit, ouvert aux amateurs de 18 ans et plus. <?= $total ?> places, une inscription par personne.</li>
       <li>Une galette entière par candidat, faite maison, à apporter le jour du concours.</li>
       <li>Les décisions du jury sont sans appel.</li>
-      <li>Vos données (nom, e-mail, téléphone) servent uniquement à organiser le concours. Elles sont supprimées <?= e($k['conservation']) ?>. Pour les consulter ou les faire supprimer plus tôt, écrivez à <?= e(cfg('mail')['reply_to']) ?>.</li>
+      <li>Vos données (nom, e-mail, téléphone) servent uniquement à organiser le concours. Elles sont supprimées <?= e($k['conservation']) ?>. Pour les consulter ou les faire supprimer plus tôt, écrivez à <?= e(cfg('mail')['reply_to']) ?>. <a href="confidentialite.php">En savoir plus</a>.</li>
     </ul>
   </aside>
   </div>
@@ -226,9 +223,7 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
 
 </main>
 
-<footer class="pied">
-  <p>Le Four du Canal, pâtisserie de quartier. <a href="admin.php">Espace organisation</a></p>
-</footer>
+<?php pied_public(); ?>
 <script>
   // Place le focus sur le message de retour après l'envoi (lecteurs d'écran, mobile).
   (function () { var el = document.getElementById('merci') || document.getElementById('alerte'); if (el) el.focus(); })();
