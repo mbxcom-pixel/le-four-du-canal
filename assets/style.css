@@ -1,0 +1,157 @@
+/* Le Four du Canal : feuille de style unique (page publique + espaces organisation et jury). */
+
+@font-face { font-family: "Young Serif"; src: url("fonts/young-serif.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --canal: #17434D;      /* bleu du canal, couleur dominante */
+  --canal-fonce: #0F2F37;
+  --croute: #D9A23C;     /* croûte dorée */
+  --beurre: #F5D98B;     /* feuilletage */
+  --pierre: #EEF1EE;     /* pierre du quai, fond clair */
+  --encre: #182628;
+  --cerise: #B3263E;     /* erreurs */
+  --vert: #2F6B4F;       /* succès */
+  --titre: "Young Serif", Georgia, serif;
+  --texte: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mesure: 38rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--texte); font-size: 1.0625rem; line-height: 1.55; color: var(--encre); background: var(--pierre); }
+h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.15; margin: 0 0 .6em; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--croute); outline-offset: 3px; }
+.aide { font-size: .92rem; color: #4A5A5C; margin: .15rem 0 .45rem; }
+
+/* ---------- Bandeau ---------- */
+.bandeau { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 4vw, 3rem); background: var(--canal); color: #fff; }
+.marque { font-family: var(--titre); font-size: 1.35rem; text-decoration: none; color: var(--beurre); }
+.bandeau__lien { color: #fff; font-weight: 600; }
+
+/* ---------- Ouverture : le titre et la galette ---------- */
+.ouverture { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2rem; align-items: center;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem); background: var(--canal); color: #fff; overflow: hidden; }
+.ouverture h1 { font-size: clamp(2.5rem, 6.4vw, 4.8rem); color: var(--beurre); max-width: 12ch; letter-spacing: -.01em; }
+.chapo { font-size: 1.2rem; max-width: 30rem; }
+.infos { margin: 2rem 0 0; display: grid; gap: .9rem; max-width: 30rem; border-left: 3px solid var(--croute); padding-left: 1.1rem; }
+.infos div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .5rem; }
+.infos dt { color: var(--beurre); }
+.infos dd { margin: 0; font-weight: 600; }
+.ouverture__galette { display: flex; justify-content: center; }
+.galette { width: min(100%, 420px); height: auto; transform: rotate(-8deg); animation: sortie-du-four 1.1s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sortie-du-four { from { transform: translateY(40px) rotate(-30deg); opacity: 0; } to { transform: rotate(-8deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .galette { animation: none; } }
+
+/* ---------- Places : une fève par place ---------- */
+.places { padding: 2.5rem clamp(1rem, 4vw, 3rem); background: var(--canal-fonce); color: #fff; }
+.places__titre { font-size: clamp(1.4rem, 3vw, 1.9rem); color: #fff; margin-bottom: 1rem; }
+.feves { list-style: none; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .55rem; }
+.feves li { width: 30px; height: 21px; border-radius: 50%; border: 2px solid var(--beurre); transform: rotate(-20deg); }
+.feves li.prise { background: var(--croute); border-color: var(--croute); }
+.places__legende { font-size: .92rem; color: #C9D6D8; margin: 0; }
+
+/* ---------- Sections de contenu ---------- */
+.deroule, .jury, .zone-inscription { padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem); }
+.deroule { background: #fff; }
+.etapes { list-style: none; counter-reset: etape; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.etapes li { counter-increment: etape; position: relative; padding-top: 3.4rem; }
+.etapes li::before { content: counter(etape); position: absolute; top: 0; left: 0; font-family: var(--titre); font-size: 2.6rem; line-height: 1; color: var(--croute); }
+.etapes p { margin: 0; color: #3A4A4C; }
+
+.jury > p, .jury .grille { max-width: var(--mesure); }
+.grille { border-collapse: collapse; margin: 1rem 0; width: 100%; max-width: 24rem; }
+.grille th, .grille td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid #C7D0CF; }
+.grille th { font-weight: 600; }
+.grille td:last-child, .grille th:last-child { text-align: right; }
+
+/* ---------- Formulaire ---------- */
+.zone-inscription { background: #fff; border-top: 6px solid var(--croute); display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 22rem); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.reglement { border-left: 3px solid var(--croute); padding-left: 1.4rem; position: sticky; top: 1.5rem; }
+.reglement h2 { font-size: 1.4rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 1.6rem; }
+legend { font-family: var(--titre); font-size: 1.3rem; margin-bottom: .6rem; padding: 0; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.champ { margin-bottom: 1.1rem; }
+label { display: block; font-weight: 600; }
+input[type=text], input[type=email], input[type=tel], input[type=password], input[type=number], textarea, select {
+  width: 100%; font: inherit; color: var(--encre); padding: .7rem .8rem; border: 2px solid #9FB0B0; border-radius: 6px; background: #fff; }
+input:hover, textarea:hover, select:hover { border-color: var(--canal); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--croute); outline-offset: 1px; border-color: var(--canal); }
+.champ--erreur input, .champ--erreur textarea { border-color: var(--cerise); }
+.erreur { color: var(--cerise); font-weight: 600; font-size: .95rem; margin: .35rem 0 0; }
+.cases { margin: 0 0 1.6rem; display: grid; gap: .9rem; }
+.case { display: grid; grid-template-columns: 1.6rem 1fr; gap: .3rem .6rem; align-items: start; }
+.case input { width: 1.25rem; height: 1.25rem; margin: .2rem 0 0; accent-color: var(--canal); }
+.case label { font-weight: 400; }
+.case .erreur { grid-column: 2; }
+.bouton { font: inherit; font-weight: 600; font-size: 1.1rem; padding: .9rem 1.6rem; border: 0; border-radius: 999px; background: var(--canal); color: #fff; cursor: pointer; }
+.bouton:hover { background: var(--canal-fonce); }
+.bouton--clair { background: #fff; color: var(--canal); border: 2px solid var(--canal); }
+.bouton--danger { background: var(--cerise); }
+.bouton--petit { font-size: .95rem; padding: .5rem 1rem; }
+.alerte { border-left: 5px solid var(--cerise); background: #FBEDEF; padding: .9rem 1.1rem; margin-bottom: 1.4rem; }
+.alerte p { margin: 0; font-weight: 600; }
+.merci { border-left: 5px solid var(--vert); background: #EAF3EE; padding: 1.4rem 1.4rem .6rem; }
+.ferme { font-size: 1.15rem; }
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.reglement ul { padding-left: 1.1rem; margin: 0; font-size: .97rem; }
+.reglement li { margin-bottom: .5rem; }
+.pied { padding: 2rem clamp(1rem, 4vw, 3rem); background: var(--canal); color: #C9D6D8; font-size: .95rem; }
+.pied p { margin: 0; }
+
+@media (max-width: 860px) {
+  .zone-inscription { grid-template-columns: 1fr; }
+  .reglement { position: static; }
+  .ouverture { grid-template-columns: 1fr; }
+  .ouverture__galette { order: -1; }
+  .galette { width: min(70vw, 300px); }
+  .etapes { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .etapes, .duo { grid-template-columns: 1fr; }
+  .infos div { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ---------- Espaces organisation et jury ---------- */
+.page-outil { background: var(--pierre); }
+.outil-entete { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; padding: .9rem clamp(1rem, 3vw, 2rem); background: var(--canal); color: #fff; }
+.outil-entete nav { display: flex; flex-wrap: wrap; gap: .3rem; }
+.outil-entete nav a { color: #fff; text-decoration: none; padding: .4rem .8rem; border-radius: 999px; }
+.outil-entete nav a[aria-current="page"] { background: var(--beurre); color: var(--encre); font-weight: 600; }
+.outil { padding: 1.6rem clamp(1rem, 3vw, 2rem) 4rem; max-width: 72rem; }
+.outil h1 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); }
+.connexion { max-width: 24rem; margin: 3rem auto; padding: 0 1rem; }
+.connexion h1 { font-size: 2rem; }
+.flash { border-left: 5px solid var(--vert); background: #EAF3EE; padding: .8rem 1rem; margin-bottom: 1.2rem; }
+.flash--erreur { border-color: var(--cerise); background: #FBEDEF; }
+.tableau-defile { overflow-x: auto; background: #fff; border-radius: 8px; }
+.tableau { border-collapse: collapse; width: 100%; font-size: .97rem; }
+.tableau th, .tableau td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid #DDE3E2; vertical-align: top; }
+.tableau th { background: #F6F8F7; font-weight: 600; white-space: nowrap; }
+.tableau .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tableau tr.podium td:first-child { font-family: var(--titre); font-size: 1.3rem; color: var(--croute); }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.actions form { margin: 0; }
+.statut-ok { color: var(--vert); font-weight: 600; }
+.statut-attente { color: #6A5A2A; }
+.compteurs { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin: 0 0 1.6rem; }
+.compteurs p { margin: 0; }
+.compteurs strong { display: block; font-family: var(--titre); font-weight: 400; font-size: 2rem; line-height: 1.1; color: var(--canal); }
+.bloc { background: #fff; border-radius: 8px; padding: 1.2rem 1.3rem; margin-bottom: 1.4rem; }
+
+/* Fiches de notation du jury */
+.fiches { display: grid; gap: 1rem; }
+.fiche { background: #fff; border-radius: 8px; padding: 1.1rem 1.2rem; border-left: 6px solid #C7D0CF; }
+.fiche--notee { border-left-color: var(--vert); }
+.fiche h2 { font-size: 1.3rem; margin-bottom: .2rem; }
+.fiche .creation { color: #3A4A4C; margin-bottom: .8rem; }
+.criteres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-bottom: .9rem; }
+.criteres label { font-size: .95rem; }
+.criteres input { font-size: 1.15rem; text-align: center; }
+@media (max-width: 640px) { .criteres { grid-template-columns: 1fr 1fr; } }

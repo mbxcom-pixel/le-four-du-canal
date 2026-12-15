@@ -1,0 +1,297 @@
+<?php
+/* Fonctions communes : configuration, base de données, sécurité, e-mails, classement. */
+
+declare(strict_types=1);
+date_default_timezone_set('Europe/Paris');
+mb_internal_encoding('UTF-8');
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'httponly' => true,
+        'samesite' => 'Lax',
+        'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    ]);
+    session_start();
+}
+
+function cfg(?string $cle = null)
+{
+    static $config = null;
+    if ($config === null) {
+        $fichier = __DIR__ . '/config.php';
+        if (!is_file($fichier)) {
+            http_response_code(500);
+            exit("Fichier config.php manquant : copiez config.sample.php sous le nom config.php.");
+        }
+        $config = require $fichier;
+    }
+    return $cle === null ? $config : ($config[$cle] ?? null);
+}
+
+function db(): PDO
+{
+    static $pdo = null;
+    if ($pdo) {
+        return $pdo;
+    }
+    $dossier = __DIR__ . '/data';
+    if (!is_dir($dossier)) {
+        mkdir($dossier, 0750, true);
+    }
+    $pdo = new PDO('sqlite:' . $dossier . '/concours.sqlite');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $pdo->exec('PRAGMA foreign_keys = ON');
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS candidats (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            prenom TEXT NOT NULL,
+            nom TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            telephone TEXT NOT NULL,
+            creation_nom TEXT NOT NULL,
+            creation_description TEXT NOT NULL,
+            allergenes TEXT NOT NULL DEFAULT '',
+            cree_le TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS notes (
+            candidat_id INTEGER NOT NULL REFERENCES candidats(id) ON DELETE CASCADE,
+            jure INTEGER NOT NULL,
+            gout REAL NOT NULL,
+            aspect REAL NOT NULL,
+            creativite REAL NOT NULL,
+            theme REAL NOT NULL,
+            modifie_le TEXT NOT NULL,
+            PRIMARY KEY (candidat_id, jure)
+        );
+        CREATE TABLE IF NOT EXISTS emails (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            candidat_id INTEGER,
+            type TEXT NOT NULL,
+            destinataire TEXT NOT NULL,
+            sujet TEXT NOT NULL,
+            statut TEXT NOT NULL,
+            cree_le TEXT NOT NULL
+        );
+    ");
+    return $pdo;
+}
+
+function e(?string $texte): string
+{
+    return htmlspecialchars((string) $texte, ENT_QUOTES, 'UTF-8');
+}
+
+function maintenant(): string
+{
+    return date('Y-m-d H:i:s');
+}
+
+/* ---------- Sécurité ---------- */
+
+function csrf_jeton(): string
+{
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(16));
+    }
+    return $_SESSION['csrf'];
+}
+
+function csrf_champ(): string
+{
+    return '<input type="hidden" name="csrf" value="' . e(csrf_jeton()) . '">';
+}
+
+function csrf_verifier(): void
+{
+    if (!hash_equals(csrf_jeton(), (string) ($_POST['csrf'] ?? ''))) {
+        http_response_code(400);
+        exit('Formulaire expiré. Revenez en arrière et rechargez la page.');
+    }
+}
+
+/** Connexion : $role vaut 'organisatrice' ou 'jury'. */
+function connecter(string $role, string $mot_de_passe): bool
+{
+    $attendu = (string) cfg($role === 'jury' ? 'mot_de_passe_jury' : 'mot_de_passe_organisatrice');
+    if ($attendu !== '' && hash_equals($attendu, $mot_de_passe)) {
+        session_regenerate_id(true);
+        $_SESSION['role'] = $role;
+        return true;
+    }
+    sleep(1); // freine les essais à répétition
+    return false;
+}
+
+function role(): ?string
+{
+    return $_SESSION['role'] ?? null;
+}
+
+/* ---------- Concours ---------- */
+
+function nb_inscrits(): int
+{
+    return (int) db()->query('SELECT COUNT(*) FROM candidats')->fetchColumn();
+}
+
+function places_restantes(): int
+{
+    return max(0, (int) cfg('concours')['places'] - nb_inscrits());
+}
+
+function inscriptions_closes_par_date(): bool
+{
+    return time() > strtotime(cfg('concours')['cloture_iso']);
+}
+
+/** Raison de fermeture, ou null si les inscriptions sont ouvertes. */
+function raison_fermeture(): ?string
+{
+    if (inscriptions_closes_par_date()) {
+        return 'Les inscriptions sont closes depuis le ' . cfg('concours')['cloture_texte'] . '.';
+    }
+    if (places_restantes() === 0) {
+        return 'Les ' . cfg('concours')['places'] . ' places sont prises. Les inscriptions sont closes.';
+    }
+    return null;
+}
+
+/* ---------- Notes et classement ---------- */
+
+const CRITERES = [
+    'gout'       => ['libelle' => 'Goût', 'coef' => 2],
+    'aspect'     => ['libelle' => 'Aspect', 'coef' => 1],
+    'creativite' => ['libelle' => 'Créativité', 'coef' => 1],
+    'theme'      => ['libelle' => 'Respect du thème', 'coef' => 1],
+];
+
+/** Note d'un juré sur 20 : moyenne pondérée des critères (sur 10), multipliée par 2. */
+function note_sur_20(array $n): float
+{
+    $total = 0;
+    $coefs = 0;
+    foreach (CRITERES as $cle => $c) {
+        $total += $n[$cle] * $c['coef'];
+        $coefs += $c['coef'];
+    }
+    return round($total / $coefs * 2, 2);
+}
+
+/**
+ * Classement : moyenne des notes /20 des jurés ayant noté.
+ * Les candidats notés par les 3 jurés passent devant les autres.
+ * Égalité : meilleure moyenne en Goût, puis ordre d'inscription.
+ */
+function classement(): array
+{
+    $candidats = db()->query('SELECT id, prenom, nom, creation_nom FROM candidats ORDER BY id')->fetchAll();
+    $notes = db()->query('SELECT * FROM notes')->fetchAll();
+    $par_candidat = [];
+    foreach ($notes as $n) {
+        $par_candidat[$n['candidat_id']][] = $n;
+    }
+    $nb_jures = count(cfg('jures'));
+    $lignes = [];
+    foreach ($candidats as $c) {
+        $ns = $par_candidat[$c['id']] ?? [];
+        $nb = count($ns);
+        $lignes[] = $c + [
+            'nb_notes' => $nb,
+            'complet'  => $nb === $nb_jures,
+            'score'    => $nb ? round(array_sum(array_map('note_sur_20', $ns)) / $nb, 2) : null,
+            'gout'     => $nb ? round(array_sum(array_column($ns, 'gout')) / $nb, 2) : null,
+        ];
+    }
+    usort($lignes, function ($a, $b) {
+        return [$b['complet'], $b['score'] ?? -1, $b['gout'] ?? -1, $a['id']]
+           <=> [$a['complet'], $a['score'] ?? -1, $a['gout'] ?? -1, $b['id']];
+    });
+    $rang = 0;
+    foreach ($lignes as &$l) {
+        $l['rang'] = $l['complet'] ? ++$rang : null;
+    }
+    return $lignes;
+}
+
+/* ---------- E-mails ---------- */
+
+/**
+ * Envoie un e-mail (ou l'enregistre seulement, en mode 'journal').
+ * Chaque tentative est inscrite dans la table emails avec son statut réel.
+ */
+function envoyer_email(?int $candidat_id, string $type, string $to, string $sujet, string $html): string
+{
+    $m = cfg('mail');
+    if (($m['mode'] ?? 'journal') !== 'reel') {
+        $statut = 'simulé (mode journal, rien envoyé)';
+    } else {
+        $from = mb_encode_mimeheader($m['from_name'], 'UTF-8') . ' <' . $m['from'] . '>';
+        $entetes = [
+            'From: ' . $from,
+            'Reply-To: ' . ($m['reply_to'] ?: $m['from']),
+            'MIME-Version: 1.0',
+            'Content-Type: text/html; charset=UTF-8',
+            'Content-Transfer-Encoding: 8bit',
+        ];
+        $ok = mail($to, mb_encode_mimeheader($sujet, 'UTF-8'), $html, implode("\r\n", $entetes), '-f' . $m['from']);
+        $statut = $ok ? 'remis au serveur d\'envoi' : 'échec : refusé par le serveur';
+    }
+    db()->prepare('INSERT INTO emails (candidat_id, type, destinataire, sujet, statut, cree_le) VALUES (?,?,?,?,?,?)')
+        ->execute([$candidat_id, $type, $to, $sujet, $statut, maintenant()]);
+    return $statut;
+}
+
+function gabarit_email(string $titre, string $corps): string
+{
+    return '<!doctype html><html lang="fr"><body style="margin:0;background:#EEF1EE;font-family:Arial,sans-serif;color:#182628">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px">'
+        . '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-top:6px solid #D9A23C">'
+        . '<tr><td style="padding:28px 32px 8px;font-family:Georgia,serif;font-size:22px;color:#17434D">Le Four du Canal</td></tr>'
+        . '<tr><td style="padding:0 32px 8px;font-family:Georgia,serif;font-size:20px">' . e($titre) . '</td></tr>'
+        . '<tr><td style="padding:8px 32px 28px;font-size:16px;line-height:1.55">' . $corps . '</td></tr>'
+        . '</table></td></tr></table></body></html>';
+}
+
+function email_confirmation(array $c): array
+{
+    $k = cfg('concours');
+    $sujet = 'Inscription confirmée : concours ' . $k['titre'];
+    $corps = '<p>Bonjour ' . e($c['prenom']) . ',</p>'
+        . '<p>Votre inscription au concours amateur <strong>' . e($k['titre']) . '</strong> est bien enregistrée, sous le numéro <strong>' . (int) $c['id'] . '</strong>.</p>'
+        . '<p><strong>Rendez-vous :</strong> ' . e($k['date_texte']) . ', ' . e($k['lieu']) . '.<br>'
+        . 'Apportez votre création, « ' . e($c['creation_nom']) . ' », entière et prête à être dégustée.</p>'
+        . '<p>Un rappel vous sera envoyé la veille. Pour annuler, répondez simplement à cet e-mail : la place sera rendue à un autre amateur.</p>'
+        . '<p>À très bientôt,<br>L\'équipe du Four du Canal</p>';
+    return [$sujet, gabarit_email('Votre inscription est confirmée', $corps)];
+}
+
+function email_rappel(array $c): array
+{
+    $k = cfg('concours');
+    $sujet = 'Rappel : le concours, c\'est demain';
+    $corps = '<p>Bonjour ' . e($c['prenom']) . ',</p>'
+        . '<p>Le concours <strong>' . e($k['titre']) . '</strong> a lieu demain : ' . e($k['date_texte']) . ', ' . e($k['lieu']) . '.</p>'
+        . '<p>Votre numéro de candidat : <strong>' . (int) $c['id'] . '</strong>. Votre création : « ' . e($c['creation_nom']) . ' ».</p>'
+        . '<p>Arrivez 15 minutes avant pour déposer votre galette. Le jury goûte, note, et les résultats sont annoncés sur place.</p>'
+        . '<p>Un empêchement ? Répondez à cet e-mail pour nous prévenir.</p>'
+        . '<p>À demain,<br>L\'équipe du Four du Canal</p>';
+    return [$sujet, gabarit_email('C\'est demain !', $corps)];
+}
+
+/* ---------- Mise en page commune ---------- */
+
+function entete(string $titre, string $classe = ''): void
+{
+    echo '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<title>' . e($titre) . '</title>'
+        . '<link rel="icon" href="assets/feve.svg" type="image/svg+xml">'
+        . '<link rel="stylesheet" href="assets/style.css?v=1">'
+        . '</head><body class="' . e($classe) . '">';
+}
+
+function pied(): void
+{
+    echo '</body></html>';
+}
