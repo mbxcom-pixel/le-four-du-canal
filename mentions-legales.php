@@ -5,7 +5,7 @@ $ed = (cfg('editeur') ?? []) + [
     'activite' => 'MBx Com, agence de communication',
     'statut' => 'Entreprise individuelle (EI)',
     'siret' => '880 234 604 00010',
-    'adresse' => '3 rue du Puits de Bas, 56220 Malansac',
+    'adresse' => '56220 Malansac',
 ];
 entete('Mentions légales · Le Four du Canal', 'page-publique');
 bandeau_public();
