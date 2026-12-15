@@ -34,11 +34,18 @@ return [
 
     // E-mails.
     // mode 'reel'    : envoi réel avec la fonction mail() de l'hébergement (O2Switch).
+    // mode 'smtp'    : envoi réel par SMTP authentifié avec la boîte e-mail ci-dessous (recommandé chez O2Switch).
     // mode 'journal' : rien n'est envoyé, les e-mails sont seulement enregistrés dans le journal (tests).
     'mail' => [
         'mode'      => 'journal',
         'from'      => 'concours@example.fr',   // adresse créée dans le cPanel O2Switch
         'from_name' => 'Le Four du Canal',
         'reply_to'  => 'concours@example.fr',
+        'smtp'      => [
+            'host'     => 'mail.example.fr',      // serveur de la boîte (O2Switch : mail.votredomaine.fr)
+            'port'     => 465,
+            'user'     => 'concours@example.fr',  // adresse complète de la boîte
+            'password' => '',                     // mot de passe de la boîte e-mail
+        ],
     ],
 ];

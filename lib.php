@@ -223,7 +223,15 @@ function classement(): array
 function envoyer_email(?int $candidat_id, string $type, string $to, string $sujet, string $html): string
 {
     $m = cfg('mail');
-    if (($m['mode'] ?? 'journal') !== 'reel') {
+    $mode = $m['mode'] ?? 'journal';
+    if ($mode === 'smtp') {
+        try {
+            smtp_envoyer($m, $to, $sujet, $html);
+            $statut = 'accepté par le serveur SMTP';
+        } catch (Throwable $ex) {
+            $statut = 'échec SMTP : ' . mb_substr($ex->getMessage(), 0, 150);
+        }
+    } elseif ($mode !== 'reel') {
         $statut = 'simulé (mode journal, rien envoyé)';
     } else {
         $from = mb_encode_mimeheader($m['from_name'], 'UTF-8') . ' <' . $m['from'] . '>';
@@ -240,6 +248,55 @@ function envoyer_email(?int $candidat_id, string $type, string $to, string $suje
     db()->prepare('INSERT INTO emails (candidat_id, type, destinataire, sujet, statut, cree_le) VALUES (?,?,?,?,?,?)')
         ->execute([$candidat_id, $type, $to, $sujet, $statut, maintenant()]);
     return $statut;
+}
+
+/** Envoi par SMTP authentifié (SSL, port 465), sans bibliothèque externe. */
+function smtp_envoyer(array $m, string $to, string $sujet, string $html): void
+{
+    $s = $m['smtp'];
+    $fp = @stream_socket_client('ssl://' . $s['host'] . ':' . ($s['port'] ?? 465), $errno, $errstr, 15);
+    if (!$fp) {
+        throw new RuntimeException("connexion impossible ($errstr)");
+    }
+    stream_set_timeout($fp, 15);
+    $lire = function () use ($fp): string {
+        $rep = '';
+        while (($ligne = fgets($fp, 515)) !== false) {
+            $rep .= $ligne;
+            if (isset($ligne[3]) && $ligne[3] === ' ') break;
+        }
+        return $rep;
+    };
+    $cmd = function (?string $c, array $attendus) use ($fp, $lire): void {
+        if ($c !== null) fwrite($fp, $c . "\r\n");
+        $rep = $lire();
+        if (!in_array((int) substr($rep, 0, 3), $attendus, true)) {
+            throw new RuntimeException(trim($rep) ?: 'pas de réponse');
+        }
+    };
+    $cmd(null, [220]);
+    $cmd('EHLO ' . (parse_url((string) cfg('base_url'), PHP_URL_HOST) ?: 'localhost'), [250]);
+    $cmd('AUTH LOGIN', [334]);
+    $cmd(base64_encode($s['user']), [334]);
+    $cmd(base64_encode($s['password']), [235]);
+    $cmd('MAIL FROM:<' . $m['from'] . '>', [250]);
+    $cmd('RCPT TO:<' . $to . '>', [250, 251]);
+    $cmd('DATA', [354]);
+    $entetes = [
+        'Date: ' . date('r'),
+        'From: ' . mb_encode_mimeheader($m['from_name'], 'UTF-8') . ' <' . $m['from'] . '>',
+        'To: <' . $to . '>',
+        'Reply-To: ' . ($m['reply_to'] ?: $m['from']),
+        'Subject: ' . mb_encode_mimeheader($sujet, 'UTF-8'),
+        'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . substr(strrchr($m['from'], '@'), 1) . '>',
+        'MIME-Version: 1.0',
+        'Content-Type: text/html; charset=UTF-8',
+        'Content-Transfer-Encoding: base64',
+    ];
+    $corps = implode("\r\n", $entetes) . "\r\n\r\n" . chunk_split(base64_encode($html));
+    $cmd($corps . "\r\n.", [250]);
+    fwrite($fp, "QUIT\r\n");
+    fclose($fp);
 }
 
 function gabarit_email(string $titre, string $corps): string
