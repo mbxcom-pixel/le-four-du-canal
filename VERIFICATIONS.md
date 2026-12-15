@@ -17,4 +17,13 @@
 
 ## En ligne (O2Switch)
 
-*À compléter après la mise en ligne : envoi réel d'une confirmation et d'un rappel vers une adresse de test, affichage sur téléphone.*
+## En ligne, https://fourducanal.mbxcom.fr (15/12/2026)
+
+| # | Vérification | Résultat attendu | Résultat obtenu |
+| --- | --- | --- | --- |
+| 11 | Accès direct à `config.php`, `lib.php`, `data/concours.sqlite`, `.git/config`, `README.md` | Accès refusé | Conforme : 403 sur les 7 fichiers testés |
+| 12 | Page publique en HTTPS | Certificat valide | Conforme (Let's Encrypt) |
+| 13 | Inscription réelle | Message « C'est noté », numéro 1, compteur à 19 places | Conforme |
+| 14 | Connexion à l'espace organisation | Liste des inscrits et compteurs | Conforme |
+| 15 | E-mail de confirmation avec la fonction `mail()` de l'hébergement | Reçu | **Non conforme** : accepté par le serveur, jamais reçu. Problème de la boîte d'envoi, reproduit hors application |
+| 16 | E-mail de rappel par SMTP Brevo vers une adresse Gmail | Reçu dans la boîte de réception | Conforme : reçu en moins d'une minute, mise en forme correcte |

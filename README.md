@@ -6,7 +6,7 @@ Une petite application web pour le premier concours amateur de la pâtisserie Le
 
 **Niveau réalisé : 3** (landing page + application + e-mails).
 
-- Démo : *URL à compléter après la mise en ligne*
+- Démo : https://fourducanal.mbxcom.fr (espaces organisation et jury protégés par mot de passe, communiqués sur demande)
 - Note de cadrage (modèle UNCODE en 9 sections) : *lien à compléter*
 
 ## Ce qui fonctionne réellement
@@ -25,11 +25,12 @@ Une petite application web pour le premier concours amateur de la pâtisserie Le
 | E-mail de rappel | Fonctionne, déclenché à la main | Bouton « Envoyer le rappel » dans l'onglet E-mails, à utiliser la veille. Pas d'envoi programmé. |
 | Journal des e-mails | Fonctionne | Chaque e-mail est enregistré avec son statut réel. |
 
-**Envois d'e-mails : réels ou simulés ?** Cela dépend du réglage `mail.mode` dans `config.php` :
-- `journal` : aucun e-mail ne part, ils sont seulement inscrits dans le journal avec le statut « simulé ». C'est le réglage par défaut, pour les tests.
-- `reel` : les e-mails partent par le serveur d'envoi de l'hébergement (fonction `mail()` d'O2Switch). Le journal indique « remis au serveur d'envoi », ce qui ne garantit pas l'arrivée en boîte de réception.
+**Envois d'e-mails : réels ou simulés ?** Sur la démo en ligne, les envois sont **réels**, par SMTP authentifié via Brevo (offre gratuite, domaine expéditeur vérifié). Le réglage `mail.mode` de `config.php` permet trois modes :
+- `smtp` : envoi réel par un serveur SMTP authentifié (Brevo sur la démo). Le journal indique « accepté par le serveur SMTP ».
+- `reel` : envoi par la fonction `mail()` de l'hébergement. Le journal indique « remis au serveur d'envoi », ce qui ne garantit pas l'arrivée.
+- `journal` : rien ne part, les e-mails sont seulement inscrits dans le journal avec le statut « simulé ». Réglage par défaut, pour les tests.
 
-Le mode utilisé pour la démo est indiqué dans la section Vérifications.
+Pourquoi Brevo : lors de la mise en ligne, les e-mails envoyés par la boîte de l'hébergement étaient acceptés par le serveur mais n'arrivaient jamais (problème propre à cette boîte, constaté aussi hors de l'application). Le passage par Brevo a réglé le problème : confirmation et rappel reçus dans Gmail.
 
 ## Règles de calcul
 
@@ -59,8 +60,8 @@ Puis ouvrir http://localhost:8000. La base de données (`data/concours.sqlite`) 
 1. **Créer le sous-domaine.** cPanel → Domaines → Créer un domaine, par exemple `concours.mondomaine.fr`. Noter le dossier racine proposé.
 2. **Activer le HTTPS.** cPanel → Let's Encrypt SSL (ou AutoSSL) sur le nouveau sous-domaine.
 3. **Créer l'adresse d'envoi.** cPanel → Comptes de messagerie → Créer, par exemple `concours@mondomaine.fr`.
-4. **Téléverser les fichiers.** Télécharger le projet depuis GitHub (bouton Code → Download ZIP). cPanel → Gestionnaire de fichiers → ouvrir le dossier du sous-domaine → Charger le ZIP → clic droit → Extraire. Les fichiers (`index.php`, `admin.php`…) doivent être directement dans le dossier, pas dans un sous-dossier.
-5. **Configurer.** Dans le Gestionnaire de fichiers, copier `config.sample.php` en `config.php`, puis le modifier : adresse du site, deux mots de passe, adresse d'envoi, et `'mode' => 'reel'` pour envoyer de vrais e-mails.
+4. **Installer les fichiers.** cPanel → Git Version Control → Créer → cloner `https://github.com/mbxcom-pixel/le-four-du-canal.git` dans le dossier du sous-domaine. Les mises à jour se font ensuite avec « Mettre à jour depuis le dépôt distant ». (Autre possibilité : télécharger le ZIP depuis GitHub et l'extraire avec le Gestionnaire de fichiers.)
+5. **Configurer.** Dans le Gestionnaire de fichiers, copier `config.sample.php` en `config.php`, puis le modifier : adresse du site, deux mots de passe (sans apostrophe), adresse d'envoi, et `'mode' => 'smtp'` avec les identifiants SMTP (Brevo : `smtp-relay.brevo.com`, port 465, identifiant et clé SMTP du compte).
 6. **Tester.** Ouvrir l'adresse du sous-domaine, s'inscrire avec sa propre adresse, vérifier la réception de l'e-mail, puis se connecter à `admin.php`.
 7. **Relier au site WordPress.** Tableau de bord WordPress → Apparence → Menus → Liens personnalisés : ajouter l'adresse du sous-domaine avec le libellé « Concours ».
 
@@ -85,7 +86,7 @@ Le fichier `.htaccess` bloque l'accès direct à `config.php`, `lib.php` et au d
 - Le rappel part sur un clic, pas à une date programmée (amélioration possible : tâche cron O2Switch).
 - Pas de liste d'attente au-delà de 20 inscrits, pas d'annonce des résultats par e-mail.
 - Les mots de passe sont stockés en clair dans `config.php`, sur le serveur uniquement.
-- Les e-mails passent par `mail()` sans authentification SMTP : risque de classement en indésirables si le domaine n'a pas de SPF/DKIM (O2Switch les configure par défaut sur ses domaines).
+- Les e-mails dépendent d'un service tiers (Brevo, offre gratuite limitée à 300 e-mails par jour, largement suffisant pour 20 candidats).
 
 ## Prochaine étape utile
 
