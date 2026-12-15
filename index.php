@@ -76,7 +76,8 @@ function champ(string $nom, string $libelle, array $v, array $erreurs, string $t
     $err = $erreurs[$nom] ?? '';
     $decrit = trim(($aide ? "$id-aide " : '') . ($err ? "$id-err" : ''));
     echo '<div class="champ' . ($err ? ' champ--erreur' : '') . '">';
-    echo '<label for="' . $id . '">' . e($libelle) . '</label>';
+    $oblig = strpos($extra, 'required') !== false ? ' <span class="oblig" aria-hidden="true">*</span>' : '';
+    echo '<label for="' . $id . '">' . e($libelle) . $oblig . '</label>';
     if ($aide) echo '<p class="aide" id="' . $id . '-aide">' . e($aide) . '</p>';
     $attrs = 'id="' . $id . '" name="' . $nom . '"' . ($decrit ? ' aria-describedby="' . $decrit . '"' : '') . ($err ? ' aria-invalid="true"' : '') . ' ' . $extra;
     if ($type === 'textarea') {
@@ -167,7 +168,7 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
       <p class="ferme"><?= e($fermeture) ?> Merci pour votre intérêt, et à l'année prochaine !</p>
     <?php else: ?>
       <h2 id="titre-inscription">Inscription</h2>
-      <p>Tous les champs sont obligatoires, sauf les allergènes.</p>
+      <p>Les champs marqués d'un astérisque <span class="oblig" aria-hidden="true">*</span> sont obligatoires.</p>
       <?php if (!empty($erreurs)): ?>
         <div class="alerte" role="alert" tabindex="-1" id="alerte">
           <?php if (isset($erreurs['general'])): ?>
@@ -193,17 +194,17 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
           <legend>Votre galette</legend>
           <?php champ('creation_nom', 'Nom de votre création', $v, $erreurs, 'text', 'required maxlength="80"', 'Par exemple : « La pistache du dimanche ».'); ?>
           <?php champ('creation_description', 'En deux phrases', $v, $erreurs, 'textarea', 'required maxlength="300"', 'Ce qui la rend différente. 300 caractères au maximum.'); ?>
-          <?php champ('allergenes', 'Allergènes (facultatif)', $v, $erreurs, 'text', 'maxlength="120"', 'Fruits à coque, lait, œufs… Le jury en tient compte.'); ?>
+          <?php champ('allergenes', 'Allergènes', $v, $erreurs, 'text', 'maxlength="120"', 'Fruits à coque, lait, œufs… Le jury en tient compte.'); ?>
         </fieldset>
         <div class="cases">
           <div class="case<?= isset($erreurs['majeur']) ? ' champ--erreur' : '' ?>">
             <input type="checkbox" id="f-majeur" name="majeur" value="1" <?= !empty($_POST['majeur']) ? 'checked' : '' ?> <?= isset($erreurs['majeur']) ? 'aria-invalid="true" aria-describedby="f-majeur-err"' : '' ?>>
-            <label for="f-majeur">J'ai 18 ans ou plus et je ne suis pas pâtissier professionnel.</label>
+            <label for="f-majeur">J'ai 18 ans ou plus et je ne suis pas pâtissier professionnel. <span class="oblig" aria-hidden="true">*</span></label>
             <?php if (isset($erreurs['majeur'])): ?><p class="erreur" id="f-majeur-err"><?= e($erreurs['majeur']) ?></p><?php endif; ?>
           </div>
           <div class="case<?= isset($erreurs['accord']) ? ' champ--erreur' : '' ?>">
             <input type="checkbox" id="f-accord" name="accord" value="1" <?= !empty($_POST['accord']) ? 'checked' : '' ?> <?= isset($erreurs['accord']) ? 'aria-invalid="true" aria-describedby="f-accord-err"' : '' ?>>
-            <label for="f-accord">J'accepte le règlement ci-dessous et que mes coordonnées servent uniquement à l'organisation du concours.</label>
+            <label for="f-accord">J'accepte le règlement ci-dessous et que mes coordonnées servent uniquement à l'organisation du concours. <span class="oblig" aria-hidden="true">*</span></label>
             <?php if (isset($erreurs['accord'])): ?><p class="erreur" id="f-accord-err"><?= e($erreurs['accord']) ?></p><?php endif; ?>
           </div>
         </div>
