@@ -7,7 +7,7 @@ Une petite application web pour le premier concours amateur de la pâtisserie Le
 **Niveau réalisé : 3** (landing page + application + e-mails).
 
 - Démo : https://fourducanal.mbxcom.fr (espaces organisation et jury protégés par mot de passe, communiqués sur demande)
-- Note de cadrage (modèle UNCODE en 9 sections) : *lien à compléter*
+- Note de cadrage (modèle UNCODE en 9 sections) : https://claude.ai/artifact/QjBZVp8Wzi2TJrSbpbH78j
 
 ## Ce qui fonctionne réellement
 
@@ -40,6 +40,19 @@ Pourquoi Brevo : lors de la mise en ligne, les e-mails envoyés par la boîte de
 - Égalité : la meilleure moyenne en Goût l'emporte, puis l'ordre d'inscription.
 
 Ces règles sont des **hypothèses** de la note de cadrage, à confirmer avec la cliente.
+
+## Exigences ajoutées par la relecture humaine
+
+Le code a été produit par l'IA. Marie-Béatrix Fontaine a piloté, relu et testé, et a imposé des exigences que le brief ne demandait pas. Ces exigences anticipent les critères de l'examen final, pour prendre de bonnes habitudes dès maintenant :
+
+| Exigence de Marie-Béatrix | Pourquoi | Ce qui a été fait |
+| --- | --- | --- |
+| Champs obligatoires signalés par un astérisque rouge | Convention de formulaire connue de tous | Astérisque rouge sur chaque champ obligatoire, avec une légende en tête de formulaire, et masqué pour les lecteurs d'écran qui annoncent déjà « obligatoire » |
+| Conformité RGPD (non demandée) | Un « vrai site » doit avoir des mentions légales et une politique de confidentialité | Pages Mentions légales et Données personnelles (9 rubriques), consentement explicite, données minimales, suppression à 3 mois, jury sans accès aux coordonnées |
+| Accessibilité (non demandée) | Critère de l'examen, et obligation de qualité | Auto-évaluation RGAA, lien d'évitement, erreurs reliées aux champs, contrastes vérifiés |
+| Éco-conception (non demandée) | Critère de l'examen | Page d'environ 65 Ko, aucun traceur, polices hébergées sur place, compression et cache, EcoIndex estimé à 87/100 (A) |
+| Survol des boutons clairs illisible | Défaut repéré en testant | Corrigé (contraste de 12,5:1), voir la vérification n° 19 |
+| E-mails fiables | La boîte d'envoi de l'hébergeur ne délivrait pas les messages | Passage par Brevo, puis test de réception réel (vérification n° 16) |
 
 ## RGPD, accessibilité et sobriété
 

@@ -15,6 +15,7 @@
 | 9 | 3 jurés notent 3 candidats | Classement : candidat Goût 8, Aspect 7, Créativité 7,5, Thème 8 = 15,40 / 20 ; candidat non noté sans rang | Conforme (calcul vérifié à la main : 38,5 ÷ 5 × 2 = 15,4) |
 | 10 | Bouton « Envoyer le rappel » avec 4 inscrits | 4 rappels dans le journal, statut « simulé » | Conforme |
 | 17 | Pages légales et pied de page | 3 pages en 200, liens présents sur chaque page publique | Conforme |
+| 17b | Champs obligatoires (exigence de Marie-Béatrix) | Astérisque rouge sur chaque champ obligatoire, légende en tête de formulaire | Conforme : 8 champs et cases marqués, « Allergènes » sans astérisque car facultatif |
 | 18 | Navigation clavier : première tabulation | Le lien « Aller au contenu » apparaît | Conforme |
 | 19 | Contrastes (chiffres dorés, bordures de champs) | ≥ 4,5:1 pour le texte, ≥ 3:1 pour les bordures | Conforme après correction (4,73:1 et 5,1:1 ; avant : 2,29:1 et 2,26:1). Survol des boutons clairs (Modifier, Annuler, Se déconnecter) : texte bleu sur fond bleu foncé, illisible, repéré par Marie-Béatrix ; corrigé (fond pierre, 12,5:1) |
 | 20 | Poids de la page d'accueil | < 100 Ko, < 10 requêtes | Conforme : ≈ 65 Ko, 5 requêtes, 216 éléments, EcoIndex estimé ≈ 87 (A) |
