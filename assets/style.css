@@ -94,7 +94,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .bouton { font: inherit; font-weight: 600; font-size: 1.1rem; padding: .9rem 1.6rem; border: 0; border-radius: 999px; background: var(--canal); color: #fff; cursor: pointer; }
 .bouton:hover { background: var(--canal-fonce); }
 .bouton--clair { background: #fff; color: var(--canal); border: 2px solid var(--canal); }
+.bouton--clair:hover { background: var(--pierre); color: var(--canal-fonce); }
 .bouton--danger { background: var(--cerise); }
+.bouton--danger:hover { background: #8E1B2F; }
 .bouton--petit { font-size: .95rem; padding: .5rem 1rem; }
 .alerte { border-left: 5px solid var(--cerise); background: #FBEDEF; padding: .9rem 1.1rem; margin-bottom: 1.4rem; }
 .alerte p { margin: 0; font-weight: 600; }
