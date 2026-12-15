@@ -102,7 +102,7 @@ $vue = $_GET['vue'] ?? 'inscrits';
 $flash = $_SESSION['flash'] ?? null;
 $flash_erreur = $_SESSION['flash_erreur'] ?? null;
 unset($_SESSION['flash'], $_SESSION['flash_erreur']);
-$mode_mail = cfg('mail')['mode'] === 'reel' ? 'réel' : 'journal (aucun e-mail ne part)';
+$mode_mail = ['reel' => 'réel (fonction mail du serveur)', 'smtp' => 'réel (SMTP authentifié)'][cfg('mail')['mode']] ?? 'journal (aucun e-mail ne part)';
 
 entete('Espace organisation · Le Four du Canal', 'page-outil');
 ?>
