@@ -7,6 +7,7 @@ Une petite application web pour le premier concours amateur de la pâtisserie Le
 **Niveau réalisé : 3** (landing page + application + e-mails).
 
 - Démo : https://fourducanal.mbxcom.fr (espaces organisation et jury protégés par mot de passe, communiqués sur demande)
+- Démo du parcours principal (PDF commenté) : [docs/parcours-demo.pdf](docs/parcours-demo.pdf)
 - Note de cadrage (modèle UNCODE en 9 sections) : [NOTE-DE-CADRAGE.md](NOTE-DE-CADRAGE.md)
 
 ## Ce qui fonctionne réellement
