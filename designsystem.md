@@ -49,6 +49,7 @@ Les deux polices sont sous licence SIL Open Font License, au format WOFF2, et h�
 **Boutons** : en pilule (rayon 999 px), texte 600.
 - Principal : fond canal, texte blanc, canal foncé au survol. Exemples : « Envoyer mon inscription », « Se connecter ».
 - Clair : fond blanc, bordure et texte canal, fond pierre au survol. Exemples : « Modifier », « Se déconnecter », « Aller à l'espace jury ».
+- Doré : fond croûte, texte encre, beurre au survol. Réservé au bouton « S'inscrire » du bandeau.
 - Danger : fond cerise, plus foncé au survol. Exemple : « Supprimer ».
 - Petit : 0,95 rem, pour les tableaux et les en-têtes.
 - Un bouton dit exactement ce qu'il fait, par exemple « Envoyer le rappel aux 4 inscrits » plutôt que « Valider ».
@@ -57,6 +58,10 @@ Les deux polices sont sous licence SIL Open Font License, au format WOFF2, et h�
 1. une étiquette en gras, avec un astérisque cerise s'il est obligatoire (masqué pour les lecteurs d'écran, qui annoncent déjà « obligatoire ») ;
 2. une aide facultative en gris ;
 3. un message d'erreur en cerise sous le champ, relié par `aria-describedby`.
+
+**Bandeau** : collant en haut de l'écran, fond canal, liens blancs en 600 et bouton doré « S'inscrire » (fond croûte, texte encre, 6,8:1). Sous 760 px, seuls le nom et le bouton restent.
+
+**Questions fréquentes** : éléments `details` dépliables, séparés par un filet gris, avec un triangle or lisible. Aucun JavaScript.
 
 **Messages** : bandeau avec une bordure gauche de 5 px, vert pour un succès, cerise pour une erreur.
 

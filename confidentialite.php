@@ -7,7 +7,7 @@ bandeau_public();
 ?>
 <main id="contenu" class="legal">
   <h1>Vos données personnelles</h1>
-  <p><em>Dernière mise à jour : 15 décembre 2026</em></p>
+  <p><em>Dernière mise à jour : 16 décembre 2026</em></p>
   <p>Cette page explique quelles données le concours collecte, pourquoi, combien de temps elles sont gardées, à qui elles sont transmises et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.</p>
 
   <h2>1. Qui est responsable de vos données ?</h2>
@@ -22,9 +22,10 @@ bandeau_public();
       <tr><td>Téléphone</td><td>Joindre le candidat le jour du concours en cas d'imprévu</td></tr>
       <tr><td>Nom, description et allergènes de la création</td><td>Présenter la galette au jury et protéger les jurés allergiques</td></tr>
       <tr><td>Notes du jury</td><td>Établir le classement</td></tr>
+      <tr><td>Accord pour être photographié(e), facultatif</td><td>Savoir si nous pouvons vous photographier pendant le concours et publier ces photos sur le site et les réseaux sociaux du Four du Canal</td></tr>
     </tbody>
   </table>
-  <p><strong>Base légale :</strong> votre consentement, donné en cochant la case du formulaire, et l'exécution du règlement du concours auquel vous vous inscrivez.</p>
+  <p><strong>Base légale :</strong> votre consentement, donné en cochant la case du formulaire, et l'exécution du règlement du concours auquel vous vous inscrivez. Le droit à l'image repose sur un consentement distinct et facultatif : refuser ne change rien à votre inscription, et vous pouvez le retirer à tout moment. Les photos déjà publiées sont alors retirées.</p>
   <p><strong>Durée :</strong> toutes ces données sont supprimées <?= e($k['conservation']) ?>, soit au plus tard le 9 avril 2027. Les journaux techniques du serveur (adresse IP, pages consultées) sont gardés par l'hébergeur pour la sécurité du site, 12 mois au plus.</p>
   <p>Seules les données utiles sont demandées. Les champs obligatoires sont signalés par un astérisque ; les allergènes sont facultatifs.</p>
 

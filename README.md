@@ -17,9 +17,12 @@ Une petite application web pour le premier concours amateur de la pâtisserie Le
 | Fonction | État | Détail |
 | --- | --- | --- |
 | Page du concours | Fonctionne | Date, lieu, thème, déroulé, critères du jury, règlement. Adaptée au mobile. |
+| Menu collant | Fonctionne | Toujours visible en haut : liens Déroulé, Jury, Règlement, Questions et bouton « S'inscrire ». Sur mobile, seul le bouton reste. |
+| Questions fréquentes | Fonctionne | 9 questions dépliables, sans JavaScript. |
 | Compteur de places | Fonctionne | Une fève par place (20), mis à jour à chaque inscription. |
 | Inscription | Fonctionne | Contrôle des champs côté serveur, messages d'erreur sous chaque champ, valeurs conservées, message de confirmation à l'écran avec le numéro du candidat. |
 | Fermeture automatique | Fonctionne | Formulaire remplacé par un message à 20 inscrits ou après la date limite. |
+| Droit à l'image | Fonctionne | Case facultative dans le bloc « Accords » ; choix visible et modifiable dans l'espace organisation. |
 | Doublons et robots | Fonctionne | Une adresse e-mail ne peut s'inscrire qu'une fois ; champ piège invisible contre les robots. |
 | Espace organisation | Fonctionne | Mot de passe. Liste des inscrits, modification, suppression, compteurs. |
 | Espace jury | Fonctionne | Mot de passe distinct. Chaque juré choisit son nom et note 4 critères sur 10. Il ne voit ni les coordonnées des candidats ni les notes des autres jurés. |

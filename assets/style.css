@@ -30,7 +30,11 @@ a { color: inherit; text-underline-offset: .18em; }
 .aide { font-size: .92rem; color: #4A5A5C; margin: .15rem 0 .45rem; }
 
 /* ---------- Bandeau ---------- */
-.bandeau { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 4vw, 3rem); background: var(--canal); color: #fff; }
+.bandeau { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem clamp(1rem, 4vw, 3rem); background: var(--canal); color: #fff; position: sticky; top: 0; z-index: 5; box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+.bandeau__nav { display: flex; gap: .2rem 1.4rem; margin-left: auto; }
+.bandeau__nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: .97rem; }
+.bandeau__nav a:hover { text-decoration: underline; }
+html { scroll-padding-top: 5rem; }
 .marque { font-family: var(--titre); font-size: 1.35rem; text-decoration: none; color: var(--beurre); }
 .bandeau__lien { color: #fff; font-weight: 600; }
 
@@ -72,7 +76,7 @@ a { color: inherit; text-underline-offset: .18em; }
 
 /* ---------- Formulaire ---------- */
 .zone-inscription { background: #fff; border-top: 6px solid var(--croute); display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 22rem); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
-.reglement { border-left: 3px solid var(--croute); padding-left: 1.4rem; position: sticky; top: 1.5rem; }
+.reglement { border-left: 3px solid var(--croute); padding-left: 1.4rem; position: sticky; top: 5.5rem; }
 .reglement h2 { font-size: 1.4rem; }
 fieldset { border: 0; padding: 0; margin: 0 0 1.6rem; }
 legend { font-family: var(--titre); font-size: 1.3rem; margin-bottom: .6rem; padding: 0; }
@@ -90,13 +94,15 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .case { display: grid; grid-template-columns: 1.6rem 1fr; gap: .3rem .6rem; align-items: start; }
 .case input { width: 1.25rem; height: 1.25rem; margin: .2rem 0 0; accent-color: var(--canal); }
 .case label { font-weight: 400; }
-.case .erreur { grid-column: 2; }
+.case .erreur, .case .aide { grid-column: 2; margin: 0; }
 .bouton { font: inherit; font-weight: 600; font-size: 1.1rem; padding: .9rem 1.6rem; border: 0; border-radius: 999px; background: var(--canal); color: #fff; cursor: pointer; }
 .bouton:hover { background: var(--canal-fonce); }
 .bouton--clair { background: #fff; color: var(--canal); border: 2px solid var(--canal); }
 .bouton--clair:hover { background: var(--pierre); color: var(--canal-fonce); }
 .bouton--danger { background: var(--cerise); }
 .bouton--danger:hover { background: #8E1B2F; }
+.bouton--dore { background: var(--croute); color: var(--encre); font-size: 1rem; padding: .6rem 1.2rem; text-decoration: none; }
+.bouton--dore:hover { background: var(--beurre); color: var(--encre); }
 .bouton--petit { font-size: .95rem; padding: .5rem 1rem; }
 .alerte { border-left: 5px solid var(--cerise); background: #FBEDEF; padding: .9rem 1.1rem; margin-bottom: 1.4rem; }
 .alerte p { margin: 0; font-weight: 600; }
@@ -176,3 +182,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .acces-jury { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #C9D3D1; }
 .acces-jury p { margin: 0 0 .7rem; font-weight: 600; }
 a.bouton { display: inline-block; text-decoration: none; }
+
+/* ---------- Questions fréquentes ---------- */
+.questions { padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem); background: var(--pierre); }
+.questions > * { max-width: var(--mesure); }
+.questions details { border-bottom: 1px solid #C9D3D1; padding: .9rem 0; }
+.questions details:first-of-type { border-top: 1px solid #C9D3D1; }
+.questions summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style-position: outside; margin-left: 1.1rem; }
+.questions summary::marker { color: var(--or-texte); }
+.questions details p { margin: .6rem 0 0 1.1rem; }
+@media (max-width: 760px) { .bandeau__nav { display: none; } }

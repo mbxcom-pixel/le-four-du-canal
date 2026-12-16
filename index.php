@@ -39,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (empty($_POST['majeur'])) $erreurs['majeur'] = 'Le concours est réservé aux amateurs de 18 ans et plus.';
     if (empty($_POST['accord'])) $erreurs['accord'] = 'Cochez cette case pour valider votre inscription.';
+    $photo = !empty($_POST['photo']) ? 1 : 0;
 
     if (!$erreurs) {
         $pdo = db();
@@ -52,8 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erreurs['general'] = raison_fermeture();
             $pdo->rollBack();
         } else {
-            $pdo->prepare('INSERT INTO candidats (prenom, nom, email, telephone, creation_nom, creation_description, allergenes, cree_le) VALUES (?,?,?,?,?,?,?,?)')
-                ->execute([$v['prenom'], $v['nom'], $v['email'], $v['telephone'], $v['creation_nom'], $v['creation_description'], $v['allergenes'], maintenant()]);
+            $pdo->prepare('INSERT INTO candidats (prenom, nom, email, telephone, creation_nom, creation_description, allergenes, photo, cree_le) VALUES (?,?,?,?,?,?,?,?,?)')
+                ->execute([$v['prenom'], $v['nom'], $v['email'], $v['telephone'], $v['creation_nom'], $v['creation_description'], $v['allergenes'], $photo, maintenant()]);
             $id = (int) $pdo->lastInsertId();
             $pdo->commit();
             [$sujet, $html] = email_confirmation(['id' => $id] + $v);
@@ -125,7 +126,7 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
     <p class="places__legende">Une fève par place. Les fèves dorées sont déjà prises.</p>
   </section>
 
-  <section class="deroule" aria-labelledby="titre-deroule">
+  <section class="deroule" id="deroule" aria-labelledby="titre-deroule">
     <h2 id="titre-deroule">Comment ça se passe</h2>
     <ol class="etapes">
       <li><h3>Vous vous inscrivez</h3><p>Le formulaire ci-dessous prend deux minutes. Un e-mail confirme votre place et votre numéro.</p></li>
@@ -135,7 +136,7 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
     </ol>
   </section>
 
-  <section class="jury" aria-labelledby="titre-jury">
+  <section class="jury" id="jury" aria-labelledby="titre-jury">
     <h2 id="titre-jury">Ce que le jury regarde</h2>
     <p>Chaque juré note sur 10. Le goût compte double : c'est une pâtisserie, pas une sculpture.</p>
     <table class="grille">
@@ -193,7 +194,8 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
           <?php champ('creation_description', 'En deux phrases', $v, $erreurs, 'textarea', 'required maxlength="300"', 'Ce qui la rend différente. 300 caractères au maximum.'); ?>
           <?php champ('allergenes', 'Allergènes', $v, $erreurs, 'text', 'maxlength="120"', 'Fruits à coque, lait, œufs… Le jury en tient compte.'); ?>
         </fieldset>
-        <div class="cases">
+        <fieldset class="cases">
+          <legend>Accords</legend>
           <div class="case<?= isset($erreurs['majeur']) ? ' champ--erreur' : '' ?>">
             <input type="checkbox" id="f-majeur" name="majeur" value="1" <?= !empty($_POST['majeur']) ? 'checked' : '' ?> <?= isset($erreurs['majeur']) ? 'aria-invalid="true" aria-describedby="f-majeur-err"' : '' ?>>
             <label for="f-majeur">J'ai 18 ans ou plus et je ne suis pas pâtissier professionnel. <span class="oblig" aria-hidden="true">*</span></label>
@@ -204,12 +206,17 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
             <label for="f-accord">J'accepte le règlement du concours et que mes coordonnées servent uniquement à l'organisation du concours (<a href="confidentialite.php">détails sur vos données</a>). <span class="oblig" aria-hidden="true">*</span></label>
             <?php if (isset($erreurs['accord'])): ?><p class="erreur" id="f-accord-err"><?= e($erreurs['accord']) ?></p><?php endif; ?>
           </div>
-        </div>
+          <div class="case">
+            <input type="checkbox" id="f-photo" name="photo" value="1" aria-describedby="f-photo-aide" <?= !empty($_POST['photo']) ? 'checked' : '' ?>>
+            <label for="f-photo">J'accepte d'être photographié(e) pendant le concours, et que ces photos soient publiées sur le site et les réseaux sociaux du Four du Canal (facultatif).</label>
+            <p class="aide" id="f-photo-aide">Sans votre accord, nous veillons à ne pas vous photographier. Vous pouvez changer d'avis à tout moment.</p>
+          </div>
+        </fieldset>
         <button type="submit" class="bouton">Envoyer mon inscription</button>
       </form>
     <?php endif; ?>
   </section>
-  <aside class="reglement" aria-labelledby="titre-reglement">
+  <aside class="reglement" id="reglement" aria-labelledby="titre-reglement">
     <h2 id="titre-reglement">Règlement en bref</h2>
     <ul>
       <li>Concours gratuit, ouvert aux amateurs de 18 ans et plus. <?= $total ?> places, une inscription par personne.</li>
@@ -220,6 +227,45 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
   </aside>
   </div>
 
+  <section class="questions" id="questions" aria-labelledby="titre-questions">
+    <h2 id="titre-questions">Questions fréquentes</h2>
+    <details>
+      <summary>Qui peut participer ?</summary>
+      <p>Toute personne de 18 ans ou plus qui pâtisse pour le plaisir. Les pâtissiers professionnels, en activité ou en formation, ne peuvent pas concourir.</p>
+    </details>
+    <details>
+      <summary>Faut-il suivre une recette imposée ?</summary>
+      <p>Non. Seul le thème compte : une galette des rois, revisitée à votre façon. Frangipane, fruits, chocolat, sans amande… tout est permis, tant que le jury reconnaît une galette.</p>
+    </details>
+    <details>
+      <summary>Que dois-je apporter le jour J ?</summary>
+      <p>Votre galette entière, faite maison, sur un plat ou dans une boîte. Arrivez 15 minutes avant le début pour la déposer.</p>
+    </details>
+    <details>
+      <summary>Comment ma galette est-elle notée ?</summary>
+      <p>Trois jurés notent le goût, l'aspect, la créativité et le respect du thème, chacun sur 10. Le goût compte double. Le détail est dans la partie <a href="#jury">Ce que le jury regarde</a>.</p>
+    </details>
+    <details>
+      <summary>Qu'est-ce qu'on gagne ?</summary>
+      <p>Les lots seront annoncés avant le concours, sur cette page et par e-mail aux inscrits.</p>
+    </details>
+    <details>
+      <summary>Je ne peux plus venir, que faire ?</summary>
+      <p>Répondez simplement à votre e-mail de confirmation. Votre inscription est annulée et la place revient à quelqu'un d'autre.</p>
+    </details>
+    <details>
+      <summary>Ma galette contient des allergènes, est-ce un problème ?</summary>
+      <p>Non, indiquez-les dans le formulaire. Le jury en tient compte, et un juré allergique ne goûtera pas votre création.</p>
+    </details>
+    <details>
+      <summary>Serai-je photographié(e) ?</summary>
+      <p>Seulement si vous avez coché la case prévue à l'inscription. Sinon, nous veillons à ne pas vous photographier. Vous pouvez changer d'avis à tout moment en écrivant à <?= e(cfg('mail')['reply_to']) ?>.</p>
+    </details>
+    <details>
+      <summary>Que deviennent mes données ?</summary>
+      <p>Elles servent uniquement à organiser le concours et sont supprimées <?= e($k['conservation']) ?>. Tous les détails sont sur la page <a href="confidentialite.php">Données personnelles</a>.</p>
+    </details>
+  </section>
 
 </main>
 

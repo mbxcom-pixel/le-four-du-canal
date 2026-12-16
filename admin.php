@@ -70,8 +70,9 @@ if ($action !== '') {
             header('Location: admin.php?modifier=' . $id);
             exit;
         }
+        $val['photo'] = !empty($_POST['photo']) ? 1 : 0;
         try {
-            db()->prepare('UPDATE candidats SET prenom=?, nom=?, email=?, telephone=?, creation_nom=?, creation_description=?, allergenes=? WHERE id=?')
+            db()->prepare('UPDATE candidats SET prenom=?, nom=?, email=?, telephone=?, creation_nom=?, creation_description=?, allergenes=?, photo=? WHERE id=?')
                 ->execute([...array_values($val), $id]);
             $_SESSION['flash'] = 'Inscription n° ' . $id . ' modifiée.';
             header('Location: admin.php');
@@ -146,6 +147,10 @@ entete('Espace organisation · Le Four du Canal', 'page-outil');
             <?php endif; ?>
           </div>
         <?php endforeach; ?>
+        <div class="champ case">
+          <input type="checkbox" id="m-photo" name="photo" value="1" <?= !empty($c['photo']) ? 'checked' : '' ?>>
+          <label for="m-photo">Accepte d'être photographié(e) et que les photos soient publiées</label>
+        </div>
         <div class="actions">
           <button class="bouton" type="submit">Enregistrer les modifications</button>
           <a class="bouton bouton--clair" href="admin.php">Annuler</a>
@@ -165,7 +170,7 @@ entete('Espace organisation · Le Four du Canal', 'page-outil');
       <table class="tableau">
         <thead><tr><th>Rang</th><th>N°</th><th>Candidat</th><th>Création</th><th class="num">Notes reçues</th><th class="num">Moyenne goût /10</th><th class="num">Note finale /20</th></tr></thead>
         <tbody>
-        <?php if (!$lignes): ?><tr><td colspan="7">Aucun inscrit pour l'instant.</td></tr><?php endif; ?>
+        <?php if (!$lignes): ?><tr><td colspan="8">Aucun inscrit pour l'instant.</td></tr><?php endif; ?>
         <?php foreach ($lignes as $l): ?>
           <tr class="<?= $l['rang'] && $l['rang'] <= 3 ? 'podium' : '' ?>">
             <td><?= $l['rang'] ?? '–' ?></td>
@@ -226,9 +231,9 @@ entete('Espace organisation · Le Four du Canal', 'page-outil');
     </div>
     <div class="tableau-defile">
       <table class="tableau">
-        <thead><tr><th>N°</th><th>Candidat</th><th>Contact</th><th>Création</th><th>Allergènes</th><th class="num">Notes</th><th>Actions</th></tr></thead>
+        <thead><tr><th>N°</th><th>Candidat</th><th>Contact</th><th>Création</th><th>Allergènes</th><th>Photo</th><th class="num">Notes</th><th>Actions</th></tr></thead>
         <tbody>
-        <?php if (!$candidats): ?><tr><td colspan="7">Aucun inscrit pour l'instant. Partagez le lien de la page du concours pour lancer les inscriptions.</td></tr><?php endif; ?>
+        <?php if (!$candidats): ?><tr><td colspan="8">Aucun inscrit pour l'instant. Partagez le lien de la page du concours pour lancer les inscriptions.</td></tr><?php endif; ?>
         <?php foreach ($candidats as $c): ?>
           <tr>
             <td><?= (int) $c['id'] ?></td>
@@ -236,6 +241,7 @@ entete('Espace organisation · Le Four du Canal', 'page-outil');
             <td><a href="mailto:<?= e($c['email']) ?>"><?= e($c['email']) ?></a><br><?= e($c['telephone']) ?></td>
             <td><strong><?= e($c['creation_nom']) ?></strong><br><?= e($c['creation_description']) ?></td>
             <td><?= e($c['allergenes'] ?: '–') ?></td>
+            <td><?= !empty($c['photo']) ? 'Oui' : '<strong>Non</strong>' ?></td>
             <td class="num"><?= (int) $c['nb_notes'] ?> / <?= count(cfg('jures')) ?></td>
             <td>
               <div class="actions">

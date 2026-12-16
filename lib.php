@@ -74,6 +74,11 @@ function db(): PDO
             cree_le TEXT NOT NULL
         );
     ");
+    // Migration : accord facultatif pour le droit à l'image (ajouté le 16/12/2026).
+    $colonnes = array_column($pdo->query('PRAGMA table_info(candidats)')->fetchAll(), 'name');
+    if (!in_array('photo', $colonnes, true)) {
+        $pdo->exec('ALTER TABLE candidats ADD COLUMN photo INTEGER NOT NULL DEFAULT 0');
+    }
     return $pdo;
 }
 
@@ -344,7 +349,7 @@ function entete(string $titre, string $classe = ''): void
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . e($titre) . '</title>'
         . '<link rel="icon" href="assets/feve.svg" type="image/svg+xml">'
-        . '<link rel="stylesheet" href="assets/style.css?v=3">'
+        . '<link rel="stylesheet" href="assets/style.css?v=4">'
         . '</head><body class="' . e($classe) . '">';
 }
 
@@ -353,7 +358,10 @@ function bandeau_public(): void
 {
     echo '<a class="evitement" href="#contenu">Aller au contenu</a>'
         . '<header class="bandeau"><a class="marque" href="./">Le Four du Canal</a>'
-        . '<a class="bandeau__lien" href="./#inscription">S\'inscrire</a></header>';
+        . '<nav class="bandeau__nav" aria-label="Sections de la page">'
+        . '<a href="./#deroule">Déroulé</a><a href="./#jury">Jury</a><a href="./#reglement">Règlement</a><a href="./#questions">Questions</a>'
+        . '</nav>'
+        . '<a class="bouton bouton--dore" href="./#inscription">S\'inscrire</a></header>';
 }
 
 function pied_public(): void

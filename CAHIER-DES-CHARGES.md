@@ -6,7 +6,7 @@
 | --- | --- |
 | Cliente | Le Four du Canal, pâtisserie indépendante (la gérante) |
 | Prestataire | MBx Com, Marie-Béatrix Fontaine |
-| Version | 1.0 du 16 décembre 2026 |
+| Version | 1.1 du 16 décembre 2026 (menu collant, questions fréquentes, droit à l'image) |
 | Validation | Bon pour accord, date et signature de la cliente : ______________________ |
 
 ## 1. Le projet en quelques lignes
@@ -38,6 +38,8 @@ Chaque story a ses critères d'acceptation : ce sont les tests qui valident la l
 **US1 · S'informer.** En tant que client de la boutique, je veux comprendre en un coup d'œil le thème, la date, le lieu et les règles, afin de décider si je participe.
 - La date, l'heure, le lieu et la date limite sont visibles sans faire défiler la page, sur ordinateur comme sur mobile.
 - Le règlement et les critères du jury sont lisibles avant le formulaire.
+- Un menu reste visible en haut de l'écran pendant le défilement, avec un bouton « S'inscrire » et des liens vers le déroulé, le jury, le règlement et les questions.
+- Une section « Questions fréquentes » répond aux doutes courants : qui peut participer, quoi apporter, que faire en cas d'empêchement, etc.
 
 **US2 · S'inscrire.** En tant que pâtissier amateur, je veux m'inscrire en 2 minutes depuis mon téléphone, afin de réserver ma place.
 - Le formulaire demande le prénom, le nom, l'e-mail, le téléphone, le nom et la description de la création, et les allergènes (facultatifs).
@@ -80,6 +82,10 @@ Chaque story a ses critères d'acceptation : ce sont les tests qui valident la l
 
 **US11 · Connaître l'usage de mes données.** En tant que visiteur, je veux savoir qui traite mes données et comment les faire supprimer.
 - Les pages Mentions légales et Données personnelles sont accessibles depuis chaque page. Les données sont supprimées 3 mois après le concours. [17]
+
+**US13 · Choisir d'être photographié ou non.** En tant que candidat, je veux décider librement si l'on peut me photographier et publier les photos, afin de maîtriser mon image.
+- La case est facultative : ne pas la cocher n'empêche pas l'inscription.
+- L'organisatrice voit le choix de chaque inscrit (colonne « Photo ») et peut le modifier si le candidat change d'avis. [17d]
 
 **US12 · Utiliser le site sans obstacle.** En tant que personne naviguant au clavier ou avec un lecteur d'écran, je veux pouvoir m'inscrire comme tout le monde.
 - Le site respecte un lien d'évitement, des contrastes d'au moins 4,5:1 et des erreurs reliées aux champs. [18, 19]

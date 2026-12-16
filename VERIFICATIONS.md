@@ -16,6 +16,8 @@
 | 10 | Bouton « Envoyer le rappel » avec 4 inscrits | 4 rappels dans le journal, statut « simulé » | Conforme |
 | 17 | Pages légales et pied de page | 3 pages en 200, liens présents sur chaque page publique | Conforme |
 | 17b | Champs obligatoires (exigence de Marie-Béatrix) | Astérisque rouge sur chaque champ obligatoire, légende en tête de formulaire | Conforme : 8 champs et cases marqués, « Allergènes » sans astérisque car facultatif |
+| 17c | Menu collant et ancres (idée retenue au live du 16/12) | Menu visible pendant le défilement, liens vers chaque section | Conforme : le clic sur « Questions » amène la section sous le menu, sans qu'elle soit masquée ; sur mobile, seul « S'inscrire » reste |
+| 17d | Case droit à l'image facultative | Inscription possible sans la cocher ; choix enregistré | Conforme : inscription avec la case cochée, valeur 1 enregistrée en base ; base existante mise à jour automatiquement |
 | 18 | Navigation clavier : première tabulation | Le lien « Aller au contenu » apparaît | Conforme |
 | 19 | Contrastes (chiffres dorés, bordures de champs) | ≥ 4,5:1 pour le texte, ≥ 3:1 pour les bordures | Conforme après correction (4,73:1 et 5,1:1 ; avant : 2,29:1 et 2,26:1). Survol des boutons clairs (Modifier, Annuler, Se déconnecter) : texte bleu sur fond bleu foncé, illisible, repéré par Marie-Béatrix ; corrigé (fond pierre, 12,5:1) |
 | 20b | Retour au site depuis les espaces jury et organisation (remarque de Marie-Béatrix en testant) | Un lien visible sans revenir en arrière plusieurs fois | Conforme : lien « Retour au site du concours » sur les écrans de connexion et dans l'en-tête du jury |
