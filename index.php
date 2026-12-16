@@ -53,11 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erreurs['general'] = raison_fermeture();
             $pdo->rollBack();
         } else {
-            $pdo->prepare('INSERT INTO candidats (prenom, nom, email, telephone, creation_nom, creation_description, allergenes, photo, cree_le) VALUES (?,?,?,?,?,?,?,?,?)')
-                ->execute([$v['prenom'], $v['nom'], $v['email'], $v['telephone'], $v['creation_nom'], $v['creation_description'], $v['allergenes'], $photo, maintenant()]);
+            $pdo->prepare('INSERT INTO candidats (prenom, nom, email, telephone, creation_nom, creation_description, allergenes, photo, jeton, cree_le) VALUES (?,?,?,?,?,?,?,?,?,?)')
+                ->execute([$v['prenom'], $v['nom'], $v['email'], $v['telephone'], $v['creation_nom'], $v['creation_description'], $v['allergenes'], $photo, $jeton = nouveau_jeton(), maintenant()]);
             $id = (int) $pdo->lastInsertId();
             $pdo->commit();
-            [$sujet, $html] = email_confirmation(['id' => $id] + $v);
+            [$sujet, $html] = email_confirmation(['id' => $id, 'jeton' => $jeton] + $v);
             envoyer_email($id, 'confirmation', $v['email'], $sujet, $html);
             $_SESSION['merci'] = ['prenom' => $v['prenom'], 'email' => $v['email'], 'id' => $id];
             header('Location: ?merci=1#inscription');

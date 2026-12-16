@@ -6,7 +6,7 @@
 | --- | --- |
 | Cliente | Le Four du Canal, pâtisserie indépendante (la gérante) |
 | Prestataire | MBx Com, Marie-Béatrix Fontaine |
-| Version | 1.1 du 16 décembre 2026 (menu collant, questions fréquentes, droit à l'image) |
+| Version | 1.2 du 16 décembre 2026 (rappel automatique, désistement, pointage, export) |
 | Validation | Bon pour accord, date et signature de la cliente : ______________________ |
 
 ## 1. Le projet en quelques lignes
@@ -60,7 +60,11 @@ Chaque story a ses critères d'acceptation : ce sont les tests qui valident la l
 - L'e-mail part automatiquement. Il rappelle mon numéro, ma création, la date et le lieu. [2, 16]
 
 **US6 · Être prévenu la veille.** En tant qu'organisatrice, je veux envoyer un rappel à tous les inscrits en un clic, afin de limiter les absences.
-- Le bouton « Envoyer le rappel » écrit à chaque inscrit. Chaque envoi est noté dans un journal avec son statut réel. [10, 16]
+- Le rappel part automatiquement la veille à 18 h, sans action de la gérante, et jamais deux fois le même jour. [17e]
+- Le bouton « Envoyer le rappel » reste disponible en secours. Chaque envoi est noté dans un journal avec son statut réel. [10, 16]
+
+**US14 · Me désister facilement.** En tant que candidat empêché, je veux annuler mon inscription en un clic depuis mon e-mail, afin de libérer ma place sans téléphoner.
+- La confirmation et le rappel contiennent un lien personnel. Une page demande confirmation, puis l'inscription et les données sont supprimées. [17f]
 
 ### Application : jury et organisation
 
@@ -80,6 +84,12 @@ Chaque story a ses critères d'acceptation : ce sont les tests qui valident la l
 
 ### Conformité
 
+**US15 · Pointer les présents le jour J.** En tant qu'organisatrice, je veux cocher qui est arrivé, afin de savoir d'un coup d'œil qui manque.
+- Boutons Présent / Absent sur chaque ligne et compteur des présents. [17g]
+
+**US16 · Garder une trace.** En tant qu'organisatrice, je veux télécharger la liste des inscrits et imprimer le classement, afin de travailler hors ligne et d'afficher les résultats.
+- Export CSV lisible dans Excel ; classement imprimable sans menus ni boutons. [17g]
+
 **US11 · Connaître l'usage de mes données.** En tant que visiteur, je veux savoir qui traite mes données et comment les faire supprimer.
 - Les pages Mentions légales et Données personnelles sont accessibles depuis chaque page. Les données sont supprimées 3 mois après le concours. [17]
 
@@ -92,18 +102,24 @@ Chaque story a ses critères d'acceptation : ce sont les tests qui valident la l
 
 ## 4. Hors périmètre
 
-L'envoi programmé du rappel, l'annonce des résultats par e-mail, le paiement, une liste d'attente, des comptes individuels par juré et la gestion des lots.
+L'annonce des résultats par e-mail, le paiement, une liste d'attente, des comptes individuels par juré et la gestion des lots.
 
 ## 5. Pourquoi ces outils
 
-| Critère | Choix retenu | Raison |
-| --- | --- | --- |
-| Imposé par la cliente | Ne pas modifier le site WordPress | Site séparé sur un sous-domaine, relié par un simple lien dans le menu |
-| Budget | Aucun abonnement supplémentaire | Hébergement O2Switch déjà payé ; Brevo gratuit jusqu'à 300 e-mails par jour |
-| Simplicité | Un seul outil plutôt que 4 ou 5 | Un assemblage no code (Tally + Sheets + Glide + n8n) aurait multiplié les comptes et les points de rupture pour un événement unique |
-| Données personnelles | Hébergement en France | Base de données sur le serveur O2Switch ; seul l'envoi des e-mails passe par Brevo (France, données dans l'UE) |
-| Délai | Application générée par IA (Claude), relue et testée | Livrée en 2 jours avec 23 vérifications documentées |
-| Limite assumée | Du code plutôt que du no code | Une évolution future demandera l'IA ou un prestataire, pas un simple glisser-déposer |
+Trois options ont été comparées. Les critères viennent de la cliente (budget, site WordPress intouchable, délai) et de la prestataire (données personnelles, maintenance, autonomie).
+
+| Critère | A. Application générée par IA sur O2Switch (retenue) | B. Assemblage no code (Tally + Google Sheets + Softr ou Glide + n8n) | C. Extension WordPress sur le site de la boutique |
+| --- | --- | --- | --- |
+| Coût mensuel | 0 € : hébergement déjà payé, Brevo gratuit jusqu'à 300 e-mails par jour | 0 € en offres gratuites, mais quotas serrés (utilisateurs, automatisations) ; souvent 20 à 50 € par mois pour être tranquille | 0 à 50 € par an selon l'extension de formulaire |
+| Délai de mise en place | 2 jours, tests compris | 2 à 3 jours : 4 outils à relier et à tester | 1 à 2 jours, mais sans espace jury ni classement prêts à l'emploi |
+| Données en France ou dans l'UE | Oui : base sur le serveur O2Switch en France, Brevo en France | Non garanti : plusieurs services hébergés aux États-Unis | Oui (même hébergeur que le site) |
+| Respect de la contrainte « ne pas toucher au WordPress » | Oui : sous-domaine séparé, un simple lien | Oui | **Non** : modifie le site vitrine en pleine saison |
+| Droits d'accès (jury sans coordonnées) | Oui, deux accès distincts | Possible, à paramétrer dans chaque outil | Difficile sans développement |
+| Classement automatique | Oui, règle de départage incluse | Oui, par formules dans le tableur | Non |
+| Autonomie de la cliente | Moyenne : tout se gère depuis l'espace organisation, mais un changement de texte passe par la prestataire | Bonne pour les données, faible pour relier les outils entre eux | Bonne (interface WordPress connue) |
+| Maintenance | Un seul outil à surveiller ; une évolution demande l'IA ou un prestataire | 4 comptes et autant de points de rupture | Mises à jour de l'extension, risque pour le site vitrine |
+
+**Choix : option A.** C'est la seule qui coche à la fois le budget nul, les données en France, la contrainte WordPress et les droits d'accès du jury. Sa limite est assumée : il s'agit de code, et non de glisser-déposer. Pour un concours unique, cette limite pèse moins que le nombre d'outils de l'option B.
 
 ## 6. Roadmap
 
@@ -112,7 +128,7 @@ L'envoi programmé du rappel, l'annonce des résultats par e-mail, le paiement, 
 | 1. Cadrage | Note de cadrage et ce cahier des charges signés | La gérante | 18/12/2026 |
 | 2. Mise en ligne | Page, inscription, e-mail de confirmation, lien dans le menu WordPress | La gérante | 18/12/2026 |
 | 3. Test à blanc | 3 jurés notent 3 candidats fictifs dans la boutique, sur le wifi et en 4G | La gérante et la cheffe | 06/01/2027 |
-| 4. Rappel | Clic sur « Envoyer le rappel » | La gérante | 08/01/2027 |
+| 4. Rappel | Envoi automatique à 18 h (vérifier le journal) | La gérante | 08/01/2027 |
 | 5. Concours | Notation en direct, classement annoncé sur place | La gérante | 09/01/2027 |
 | 6. Clôture | Export des résultats, puis suppression des données | MBx Com | au plus tard le 09/04/2027 |
 

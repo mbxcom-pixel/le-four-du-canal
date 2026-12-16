@@ -193,3 +193,15 @@ a.bouton { display: inline-block; text-decoration: none; }
 .questions summary::marker { color: var(--or-texte); }
 .questions details p { margin: .6rem 0 0 1.1rem; }
 @media (max-width: 760px) { .bandeau__nav { display: none; } }
+
+/* ---------- Jour J, impression ---------- */
+.pointage { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.lien-bouton { background: none; border: 0; padding: 0; font: inherit; font-size: .9rem; color: var(--encre); text-decoration: underline; cursor: pointer; }
+.seulement-impression { display: none; }
+@media print {
+  .outil-entete, .sans-impression, .pied, .flash { display: none !important; }
+  .seulement-impression { display: block; }
+  body { background: #fff; }
+  .tableau { font-size: 11pt; }
+}
+.legal form { margin: 1.2rem 0; }

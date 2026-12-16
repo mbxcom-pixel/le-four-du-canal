@@ -1,6 +1,6 @@
 # Protège les fichiers sensibles (O2Switch / Apache)
 Options -Indexes
-<FilesMatch "^(config\.php|config\.sample\.php|lib\.php|README\.md|.*\.md|\.git.*)$">
+<FilesMatch "^(config\.php|config\.sample\.php|lib\.php|rappel_auto\.php|README\.md|.*\.md|\.git.*)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>

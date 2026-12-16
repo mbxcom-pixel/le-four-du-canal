@@ -5,7 +5,7 @@ declare(strict_types=1);
 date_default_timezone_set('Europe/Paris');
 mb_internal_encoding('UTF-8');
 
-if (session_status() === PHP_SESSION_NONE) {
+if (PHP_SAPI !== 'cli' && session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'httponly' => true,
         'samesite' => 'Lax',
@@ -79,12 +79,45 @@ function db(): PDO
     if (!in_array('photo', $colonnes, true)) {
         $pdo->exec('ALTER TABLE candidats ADD COLUMN photo INTEGER NOT NULL DEFAULT 0');
     }
+    // Migration : pointage du jour J et lien de désistement (16/12/2026).
+    if (!in_array('present', $colonnes, true)) {
+        $pdo->exec('ALTER TABLE candidats ADD COLUMN present INTEGER');
+    }
+    if (!in_array('jeton', $colonnes, true)) {
+        $pdo->exec("ALTER TABLE candidats ADD COLUMN jeton TEXT NOT NULL DEFAULT ''");
+    }
+    foreach ($pdo->query("SELECT id FROM candidats WHERE jeton = ''")->fetchAll() as $sans) {
+        $pdo->prepare('UPDATE candidats SET jeton = ? WHERE id = ?')->execute([nouveau_jeton(), $sans['id']]);
+    }
     return $pdo;
 }
 
 function e(?string $texte): string
 {
     return htmlspecialchars((string) $texte, ENT_QUOTES, 'UTF-8');
+}
+
+function nouveau_jeton(): string
+{
+    return bin2hex(random_bytes(16));
+}
+
+function lien_desistement(array $c): string
+{
+    return rtrim((string) cfg('base_url'), '/') . '/desistement.php?t=' . rawurlencode((string) ($c['jeton'] ?? ''));
+}
+
+/** Envoie le rappel à tous les inscrits. Retourne [nombre d'inscrits, bilan par statut]. */
+function envoyer_rappels(): array
+{
+    $candidats = db()->query('SELECT * FROM candidats ORDER BY id')->fetchAll();
+    $bilan = [];
+    foreach ($candidats as $c) {
+        [$sujet, $html] = email_rappel($c);
+        $statut = envoyer_email((int) $c['id'], 'rappel', $c['email'], $sujet, $html);
+        $bilan[$statut] = ($bilan[$statut] ?? 0) + 1;
+    }
+    return [count($candidats), $bilan];
 }
 
 function maintenant(): string
@@ -323,7 +356,8 @@ function email_confirmation(array $c): array
         . '<p>Votre inscription au concours amateur <strong>' . e($k['titre']) . '</strong> est bien enregistrée, sous le numéro <strong>' . (int) $c['id'] . '</strong>.</p>'
         . '<p><strong>Rendez-vous :</strong> ' . e($k['date_texte']) . ', ' . e($k['lieu']) . '.<br>'
         . 'Apportez votre création, « ' . e($c['creation_nom']) . ' », entière et prête à être dégustée.</p>'
-        . '<p>Un rappel vous sera envoyé la veille. Pour annuler, répondez simplement à cet e-mail : la place sera rendue à un autre amateur.</p>'
+        . '<p>Un rappel vous sera envoyé la veille.</p>'
+        . '<p>Un empêchement ? <a href="' . e(lien_desistement($c)) . '">Annulez votre inscription en un clic</a> : la place sera rendue à un autre amateur.</p>'
         . '<p>À très bientôt,<br>L\'équipe du Four du Canal</p>';
     return [$sujet, gabarit_email('Votre inscription est confirmée', $corps)];
 }
@@ -336,7 +370,7 @@ function email_rappel(array $c): array
         . '<p>Le concours <strong>' . e($k['titre']) . '</strong> a lieu demain : ' . e($k['date_texte']) . ', ' . e($k['lieu']) . '.</p>'
         . '<p>Votre numéro de candidat : <strong>' . (int) $c['id'] . '</strong>. Votre création : « ' . e($c['creation_nom']) . ' ».</p>'
         . '<p>Arrivez 15 minutes avant pour déposer votre galette. Le jury goûte, note, et les résultats sont annoncés sur place.</p>'
-        . '<p>Un empêchement ? Répondez à cet e-mail pour nous prévenir.</p>'
+        . '<p>Un empêchement ? <a href="' . e(lien_desistement($c)) . '">Prévenez-nous en un clic</a>, ou répondez à cet e-mail.</p>'
         . '<p>À demain,<br>L\'équipe du Four du Canal</p>';
     return [$sujet, gabarit_email('C\'est demain !', $corps)];
 }
@@ -349,7 +383,7 @@ function entete(string $titre, string $classe = ''): void
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . e($titre) . '</title>'
         . '<link rel="icon" href="assets/feve.svg" type="image/svg+xml">'
-        . '<link rel="stylesheet" href="assets/style.css?v=5">'
+        . '<link rel="stylesheet" href="assets/style.css?v=6">'
         . '</head><body class="' . e($classe) . '">';
 }
 

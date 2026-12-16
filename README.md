@@ -28,7 +28,10 @@ Une petite application web pour le premier concours amateur de la pâtisserie Le
 | Espace jury | Fonctionne | Mot de passe distinct. Chaque juré choisit son nom et note 4 critères sur 10. Il ne voit ni les coordonnées des candidats ni les notes des autres jurés. |
 | Classement | Fonctionne | Calcul automatique, visible seulement par l'organisatrice. |
 | E-mail de confirmation | Fonctionne | Envoyé automatiquement à chaque inscription. |
-| E-mail de rappel | Fonctionne, déclenché à la main | Bouton « Envoyer le rappel » dans l'onglet E-mails, à utiliser la veille. Pas d'envoi programmé. |
+| E-mail de rappel | Fonctionne, automatique | Envoyé tout seul la veille à 18 h par une tâche planifiée cPanel (`rappel_auto.php`), sauf s'il est déjà parti ce jour-là. Le bouton « Envoyer le rappel » reste disponible. |
+| Lien de désistement | Fonctionne | Dans la confirmation et le rappel : le candidat annule en un clic (page de confirmation), sa place est libérée et ses données supprimées. |
+| Pointage du jour J | Fonctionne | Boutons Présent / Absent par inscrit, compteur des présents. |
+| Export et impression | Fonctionne | Liste des inscrits en CSV (Excel, Google Sheets) ; classement imprimable proprement. |
 | Journal des e-mails | Fonctionne | Chaque e-mail est enregistré avec son statut réel. |
 
 **Envois d'e-mails : réels ou simulés ?** Sur la démo en ligne, les envois sont **réels**, par SMTP authentifié via Brevo (offre gratuite, domaine expéditeur vérifié). Le réglage `mail.mode` de `config.php` permet trois modes :
@@ -112,7 +115,6 @@ Le fichier `.htaccess` bloque l'accès direct à `config.php`, `lib.php` et au d
 ## Limites du prototype
 
 - Un mot de passe commun pour les trois jurés : on ne peut pas prouver quel juré a saisi quelle note.
-- Le rappel part sur un clic, pas à une date programmée (amélioration possible : tâche cron O2Switch).
 - Pas de liste d'attente au-delà de 20 inscrits, pas d'annonce des résultats par e-mail.
 - Les mots de passe sont stockés en clair dans `config.php`, sur le serveur uniquement.
 - Les e-mails dépendent d'un service tiers (Brevo, offre gratuite limitée à 300 e-mails par jour, largement suffisant pour 20 candidats).

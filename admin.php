@@ -82,24 +82,40 @@ if ($action !== '') {
         }
         exit;
     }
+    if ($action === 'pointage' && $id) {
+        $etat = $_POST['etat'] ?? '';
+        $valeur = $etat === '1' ? 1 : ($etat === '0' ? 0 : null);
+        db()->prepare('UPDATE candidats SET present = ? WHERE id = ?')->execute([$valeur, $id]);
+        header('Location: admin.php#c' . $id);
+        exit;
+    }
     if ($action === 'rappel') {
-        $candidats = db()->query('SELECT * FROM candidats ORDER BY id')->fetchAll();
-        $bilan = [];
-        foreach ($candidats as $c) {
-            [$sujet, $html] = email_rappel($c);
-            $statut = envoyer_email((int) $c['id'], 'rappel', $c['email'], $sujet, $html);
-            $bilan[$statut] = ($bilan[$statut] ?? 0) + 1;
-        }
+        [$nb, $bilan] = envoyer_rappels();
         $txt = [];
         foreach ($bilan as $s => $n) {
             $txt[] = $n . ' : ' . $s;
         }
-        $_SESSION['flash'] = $candidats
-            ? 'Rappel traité pour ' . count($candidats) . ' inscrit(s). ' . implode(' ; ', $txt) . '.'
+        $_SESSION['flash'] = $nb
+            ? 'Rappel traité pour ' . $nb . ' inscrit(s). ' . implode(' ; ', $txt) . '.'
             : 'Aucun inscrit : aucun rappel envoyé.';
         header('Location: admin.php?vue=emails');
         exit;
     }
+}
+
+/* ---------- Export CSV (ouvrable dans Excel ou Google Sheets) ---------- */
+if (($_GET['export'] ?? '') === 'csv') {
+    $lignes = db()->query('SELECT * FROM candidats ORDER BY id')->fetchAll();
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="inscrits-four-du-canal-' . date('Y-m-d') . '.csv"');
+    $sortie = fopen('php://output', 'w');
+    fwrite($sortie, "\xEF\xBB\xBF");
+    fputcsv($sortie, ['N°', 'Prénom', 'Nom', 'E-mail', 'Téléphone', 'Création', 'Description', 'Allergènes', 'Accord photo', 'Présent', 'Inscrit le'], ';');
+    foreach ($lignes as $c) {
+        fputcsv($sortie, [$c['id'], $c['prenom'], $c['nom'], $c['email'], $c['telephone'], $c['creation_nom'], $c['creation_description'], $c['allergenes'],
+            $c['photo'] ? 'oui' : 'non', $c['present'] === null ? '' : ($c['present'] ? 'présent' : 'absent'), date('d/m/Y H:i', strtotime($c['cree_le']))], ';');
+    }
+    exit;
 }
 
 /* ---------- Affichage ---------- */
@@ -166,11 +182,13 @@ entete('Espace organisation · Le Four du Canal', 'page-outil');
     <h1>Classement</h1>
     <p><?= $complets ?> candidat(s) sur <?= count($lignes) ?> noté(s) par les <?= $nb_jures ?> jurés. Les candidats incomplets apparaissent en bas, sans rang.</p>
     <p class="aide">Note de chaque juré sur 20 : (Goût × 2 + Aspect + Créativité + Thème) ÷ 5 × 2. Note finale : moyenne des jurés. Égalité : meilleure moyenne en goût.</p>
+    <p class="sans-impression"><button class="bouton bouton--clair bouton--petit" type="button" onclick="window.print()">Imprimer le classement</button></p>
+    <p class="seulement-impression">Classement imprimé le <?= e(date('d/m/Y à H:i')) ?>.</p>
     <div class="tableau-defile">
       <table class="tableau">
         <thead><tr><th>Rang</th><th>N°</th><th>Candidat</th><th>Création</th><th class="num">Notes reçues</th><th class="num">Moyenne goût /10</th><th class="num">Note finale /20</th></tr></thead>
         <tbody>
-        <?php if (!$lignes): ?><tr><td colspan="8">Aucun inscrit pour l'instant.</td></tr><?php endif; ?>
+        <?php if (!$lignes): ?><tr><td colspan="9">Aucun inscrit pour l'instant.</td></tr><?php endif; ?>
         <?php foreach ($lignes as $l): ?>
           <tr class="<?= $l['rang'] && $l['rang'] <= 3 ? 'podium' : '' ?>">
             <td><?= $l['rang'] ?? '–' ?></td>
@@ -195,6 +213,7 @@ entete('Espace organisation · Le Four du Canal', 'page-outil');
     <div class="bloc">
       <h2>Rappel la veille du concours</h2>
       <p>Envoie à chaque inscrit un rappel avec la date, l'heure, le lieu et son numéro. À faire le <?= e(date('d/m/Y', strtotime($k['date_iso'] . ' -1 day'))) ?>.</p>
+      <p><strong>Envoi automatique :</strong> le rappel part tout seul le <?= e(date('d/m/Y', strtotime($k['date_iso'] . ' -1 day'))) ?> à 18 h, sauf s'il a déjà été envoyé ce jour-là avec le bouton ci-dessous.</p>
       <?php if ($dernier_rappel): ?><p class="statut-attente">Déjà envoyé le <?= e(date('d/m/Y à H:i', strtotime($dernier_rappel))) ?>. Un nouvel envoi enverra un second rappel à tout le monde.</p><?php endif; ?>
       <form method="post" onsubmit="return confirm('Envoyer le rappel aux <?= nb_inscrits() ?> inscrit(s) ?');">
         <?= csrf_champ() ?><input type="hidden" name="action" value="rappel">
@@ -228,20 +247,34 @@ entete('Espace organisation · Le Four du Canal', 'page-outil');
       <p><strong><?= count($candidats) ?> / <?= (int) $k['places'] ?></strong>inscrits</p>
       <p><strong><?= places_restantes() ?></strong>places restantes</p>
       <p><strong><?= inscriptions_closes_par_date() ? 'Closes' : 'Ouvertes' ?></strong>inscriptions, jusqu'au <?= e($k['cloture_texte']) ?></p>
+      <p><strong><?= count(array_filter($candidats, fn($c) => $c['present'] !== null && (int) $c['present'] === 1)) ?></strong>présents le jour J</p>
     </div>
+    <p><a class="bouton bouton--clair bouton--petit" href="admin.php?export=csv">Télécharger la liste (CSV, pour Excel)</a></p>
     <div class="tableau-defile">
       <table class="tableau">
-        <thead><tr><th>N°</th><th>Candidat</th><th>Contact</th><th>Création</th><th>Allergènes</th><th>Photo</th><th class="num">Notes</th><th>Actions</th></tr></thead>
+        <thead><tr><th>N°</th><th>Candidat</th><th>Contact</th><th>Création</th><th>Allergènes</th><th>Photo</th><th>Jour J</th><th class="num">Notes</th><th>Actions</th></tr></thead>
         <tbody>
-        <?php if (!$candidats): ?><tr><td colspan="8">Aucun inscrit pour l'instant. Partagez le lien de la page du concours pour lancer les inscriptions.</td></tr><?php endif; ?>
+        <?php if (!$candidats): ?><tr><td colspan="9">Aucun inscrit pour l'instant. Partagez le lien de la page du concours pour lancer les inscriptions.</td></tr><?php endif; ?>
         <?php foreach ($candidats as $c): ?>
-          <tr>
+          <tr id="c<?= (int) $c['id'] ?>">
             <td><?= (int) $c['id'] ?></td>
             <td><?= e($c['prenom'] . ' ' . $c['nom']) ?><br><span class="aide">inscrit le <?= e(date('d/m à H:i', strtotime($c['cree_le']))) ?></span></td>
             <td><a href="mailto:<?= e($c['email']) ?>"><?= e($c['email']) ?></a><br><?= e($c['telephone']) ?></td>
             <td><strong><?= e($c['creation_nom']) ?></strong><br><?= e($c['creation_description']) ?></td>
             <td><?= e($c['allergenes'] ?: '–') ?></td>
             <td><?= !empty($c['photo']) ? 'Oui' : '<strong>Non</strong>' ?></td>
+            <td>
+              <form method="post" class="pointage">
+                <?= csrf_champ() ?><input type="hidden" name="action" value="pointage"><input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
+                <?php if ($c['present'] === null): ?>
+                  <button class="bouton bouton--clair bouton--petit" name="etat" value="1" aria-label="<?= e($c['prenom']) ?> est présent">Présent</button>
+                  <button class="bouton bouton--clair bouton--petit" name="etat" value="0" aria-label="<?= e($c['prenom']) ?> est absent">Absent</button>
+                <?php else: ?>
+                  <span class="<?= (int) $c['present'] === 1 ? 'statut-ok' : 'statut-attente' ?>"><?= (int) $c['present'] === 1 ? 'Présent' : 'Absent' ?></span>
+                  <button class="lien-bouton" name="etat" value="">annuler</button>
+                <?php endif; ?>
+              </form>
+            </td>
             <td class="num"><?= (int) $c['nb_notes'] ?> / <?= count(cfg('jures')) ?></td>
             <td>
               <div class="actions">

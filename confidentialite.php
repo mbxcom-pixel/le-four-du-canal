@@ -44,7 +44,7 @@ bandeau_public();
   <p>Un seul cookie technique, dit « de session », est déposé : il protège le formulaire contre les envois frauduleux et maintient la connexion aux espaces organisation et jury. Il est indispensable, ne demande donc pas votre accord, et s'efface à la fermeture du navigateur. Pas de mesure d'audience, pas de publicité, pas de profilage : c'est pourquoi ce site n'affiche pas de bandeau cookies.</p>
 
   <h2>6. Vos droits</h2>
-  <p>Vous pouvez consulter vos données, les faire corriger ou supprimer, en limiter l'utilisation ou vous y opposer, les récupérer dans un format lisible, et retirer votre consentement (ce qui annule votre inscription). Écrivez à <?= e($contact) ?> : réponse sous un mois au plus. Une pièce d'identité ne sera demandée qu'en cas de doute raisonnable.</p>
+  <p>Vous pouvez consulter vos données, les faire corriger ou supprimer, en limiter l'utilisation ou vous y opposer, les récupérer dans un format lisible, et retirer votre consentement, ce qui annule votre inscription : le plus simple est d'utiliser le lien « Annulez votre inscription » de votre e-mail de confirmation. Sinon, écrivez à <?= e($contact) ?> : réponse sous un mois au plus. Une pièce d'identité ne sera demandée qu'en cas de doute raisonnable.</p>
   <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL : cnil.fr/fr/plaintes, ou CNIL, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</p>
 
   <h2>7. Sécurité</h2>
