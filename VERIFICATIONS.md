@@ -18,6 +18,7 @@
 | 17b | Champs obligatoires (exigence de Marie-Béatrix) | Astérisque rouge sur chaque champ obligatoire, légende en tête de formulaire | Conforme : 8 champs et cases marqués, « Allergènes » sans astérisque car facultatif |
 | 18 | Navigation clavier : première tabulation | Le lien « Aller au contenu » apparaît | Conforme |
 | 19 | Contrastes (chiffres dorés, bordures de champs) | ≥ 4,5:1 pour le texte, ≥ 3:1 pour les bordures | Conforme après correction (4,73:1 et 5,1:1 ; avant : 2,29:1 et 2,26:1). Survol des boutons clairs (Modifier, Annuler, Se déconnecter) : texte bleu sur fond bleu foncé, illisible, repéré par Marie-Béatrix ; corrigé (fond pierre, 12,5:1) |
+| 20b | Retour au site depuis les espaces jury et organisation (remarque de Marie-Béatrix en testant) | Un lien visible sans revenir en arrière plusieurs fois | Conforme : lien « Retour au site du concours » sur les écrans de connexion et dans l'en-tête du jury |
 | 20 | Poids de la page d'accueil | < 100 Ko, < 10 requêtes | Conforme : ≈ 65 Ko, 5 requêtes, 216 éléments, EcoIndex estimé ≈ 87 (A) |
 
 ## En ligne, https://fourducanal.mbxcom.fr (15/12/2026)

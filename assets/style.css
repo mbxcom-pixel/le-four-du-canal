@@ -170,3 +170,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .criteres label { font-size: .95rem; }
 .criteres input { font-size: 1.15rem; text-align: center; }
 @media (max-width: 640px) { .criteres { grid-template-columns: 1fr 1fr; } }
+
+.connexion .retour { margin: 0 0 1.5rem; font-size: .95rem; }
+.lien-clair { color: #fff; }

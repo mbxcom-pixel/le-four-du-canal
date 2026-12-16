@@ -23,6 +23,7 @@ if (role() !== 'organisatrice') {
     entete('Espace organisation · Le Four du Canal', 'page-outil');
     ?>
     <main class="connexion">
+      <p class="retour"><a href="./">Retour au site du concours</a></p>
       <h1>Espace organisation</h1>
       <p>Réservé à la gérante du Four du Canal. Le jury a <a href="jury.php">son propre accès</a>.</p>
       <?php if (!empty($erreur_connexion)): ?><p class="flash flash--erreur" role="alert"><?= e($erreur_connexion) ?></p><?php endif; ?>

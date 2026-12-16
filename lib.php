@@ -344,7 +344,7 @@ function entete(string $titre, string $classe = ''): void
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . e($titre) . '</title>'
         . '<link rel="icon" href="assets/feve.svg" type="image/svg+xml">'
-        . '<link rel="stylesheet" href="assets/style.css?v=1">'
+        . '<link rel="stylesheet" href="assets/style.css?v=2">'
         . '</head><body class="' . e($classe) . '">';
 }
 

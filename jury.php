@@ -28,6 +28,7 @@ if (role() !== 'jury' || empty($_SESSION['jure'])) {
     entete('Espace jury · Le Four du Canal', 'page-outil');
     ?>
     <main class="connexion">
+      <p class="retour"><a href="./">Retour au site du concours</a></p>
       <h1>Espace jury</h1>
       <p>Saisissez vos notes ici pendant la dégustation.</p>
       <?php if (!empty($erreur_connexion)): ?><p class="flash flash--erreur" role="alert"><?= e($erreur_connexion) ?></p><?php endif; ?>
@@ -108,6 +109,7 @@ entete('Espace jury · Le Four du Canal', 'page-outil');
 <header class="outil-entete">
   <span class="marque">Le Four du Canal · jury</span>
   <span><?= e($jures[$jure]) ?></span>
+  <a class="lien-clair" href="./">Retour au site</a>
   <form method="post"><?= csrf_champ() ?><input type="hidden" name="action" value="deconnexion"><button class="bouton bouton--clair bouton--petit" type="submit">Se déconnecter</button></form>
 </header>
 <main class="outil">
