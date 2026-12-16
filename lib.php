@@ -64,6 +64,10 @@ function db(): PDO
             modifie_le TEXT NOT NULL,
             PRIMARY KEY (candidat_id, jure)
         );
+        CREATE TABLE IF NOT EXISTS reglages (
+            cle TEXT PRIMARY KEY,
+            valeur TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS emails (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             candidat_id INTEGER,
@@ -225,6 +229,56 @@ function note_sur_20(array $n): float
  * Les candidats notés par les 3 jurés passent devant les autres.
  * Égalité : meilleure moyenne en Goût, puis ordre d'inscription.
  */
+/* ---------- Publication des résultats ---------- */
+
+/** Date de publication des résultats (texte Y-m-d H:i:s), ou null s'ils ne sont pas publiés. */
+function resultats_publies_le(): ?string
+{
+    $st = db()->prepare("SELECT valeur FROM reglages WHERE cle = 'resultats_publies_le'");
+    $st->execute();
+    $v = $st->fetchColumn();
+    return $v === false ? null : $v;
+}
+
+function publier_resultats(bool $oui): void
+{
+    // Le podium est figé au moment de la publication : il ne bouge plus si une note est corrigée ensuite,
+    // et il reste affiché après la suppression des données des candidats (3 mois après le concours).
+    if ($oui) {
+        $ins = db()->prepare('INSERT OR REPLACE INTO reglages (cle, valeur) VALUES (?, ?)');
+        $ins->execute(['podium', json_encode(podium(), JSON_UNESCAPED_UNICODE)]);
+        $ins->execute(['resultats_publies_le', maintenant()]);
+    } else {
+        db()->exec("DELETE FROM reglages WHERE cle IN ('resultats_publies_le', 'podium')");
+    }
+}
+
+/** Le podium tel qu'il a été publié (vide s'il ne l'est pas). */
+function podium_publie(): array
+{
+    $st = db()->prepare("SELECT valeur FROM reglages WHERE cle = 'podium'");
+    $st->execute();
+    $v = $st->fetchColumn();
+    return $v === false ? [] : (json_decode($v, true) ?: []);
+}
+
+/** Le podium public : 3 premiers classés, prénom + initiale du nom seulement (minimisation RGPD). */
+function podium(): array
+{
+    $podium = [];
+    foreach (classement() as $l) {
+        if ($l['rang'] !== null && $l['rang'] <= 3) {
+            $initiale = mb_strtoupper(mb_substr(trim($l['nom']), 0, 1));
+            $podium[] = [
+                'rang'     => $l['rang'],
+                'nom'      => trim($l['prenom']) . ($initiale !== '' ? ' ' . $initiale . '.' : ''),
+                'creation' => $l['creation_nom'],
+            ];
+        }
+    }
+    return $podium;
+}
+
 function classement(): array
 {
     $candidats = db()->query('SELECT id, prenom, nom, creation_nom FROM candidats ORDER BY id')->fetchAll();
@@ -387,7 +441,7 @@ function entete(string $titre, string $classe = ''): void
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . e($titre) . '</title>'
         . '<link rel="icon" href="assets/feve.svg" type="image/svg+xml">'
-        . '<link rel="stylesheet" href="assets/style.css?v=6">'
+        . '<link rel="stylesheet" href="assets/style.css?v=7">'
         . '</head><body class="' . e($classe) . '">';
 }
 
@@ -397,6 +451,7 @@ function bandeau_public(): void
     echo '<a class="evitement" href="#contenu">Aller au contenu</a>'
         . '<header class="bandeau"><a class="marque" href="./">Le Four du Canal</a>'
         . '<nav class="bandeau__nav" aria-label="Sections de la page">'
+        . (resultats_publies_le() ? '<a href="./#resultats">Résultats</a>' : '')
         . '<a href="./#deroule">Déroulé</a><a href="./#jury">Jury</a><a href="./#reglement">Règlement</a><a href="./#questions">Questions</a>'
         . '<a class="bandeau__acces" href="admin.php">Espace organisation</a>'
         . '</nav>'

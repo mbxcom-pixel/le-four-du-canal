@@ -90,6 +90,14 @@ if ($action !== '') {
         header('Location: admin.php#c' . $id);
         exit;
     }
+    if ($action === 'publier' || $action === 'retirer') {
+        publier_resultats($action === 'publier');
+        $_SESSION['flash'] = $action === 'publier'
+            ? 'Résultats publiés : le podium est visible sur la page du concours.'
+            : 'Résultats retirés de la page du concours.';
+        header('Location: admin.php?vue=classement');
+        exit;
+    }
     if ($action === 'rappel') {
         [$nb, $bilan] = envoyer_rappels();
         $txt = [];
@@ -187,6 +195,17 @@ entete('Espace organisation · Le Four du Canal', 'page-outil');
     <h1>Classement</h1>
     <p><?= $complets ?> candidat(s) sur <?= count($lignes) ?> noté(s) par les <?= $nb_jures ?> jurés. Les candidats incomplets apparaissent en bas, sans rang.</p>
     <p class="aide">Note de chaque juré sur 20 : (Goût × 2 + Aspect + Créativité + Thème) ÷ 5 × 2. Note finale : moyenne des jurés. Égalité : meilleure moyenne en goût.</p>
+    <?php $publie = resultats_publies_le(); $classes = count(array_filter($lignes, fn($l) => $l['rang'] !== null)); ?>
+    <div class="publication sans-impression">
+      <?php if ($publie): ?>
+        <p><strong class="statut-ok">Résultats en ligne</strong> depuis le <?= e(date('d/m/Y à H:i', strtotime($publie))) ?>. <a href="./#resultats">Voir le podium sur le site</a></p>
+        <form method="post"><?= csrf_champ() ?><input type="hidden" name="action" value="retirer"><button class="bouton bouton--clair bouton--petit" type="submit">Retirer les résultats du site</button></form>
+      <?php else: ?>
+        <p><strong>Les résultats ne sont pas encore visibles sur le site.</strong> Une fois publiés, la page du concours affiche le podium : les 3 premiers, avec leur prénom, l'initiale de leur nom et le nom de leur création. Aucune note n'est affichée. Le podium est figé au moment de la publication : si vous corrigez une note ensuite, retirez puis republiez.</p>
+        <?php if ($classes < count($lignes)): ?><p class="aide"><?= count($lignes) - $classes ?> candidat(s) pas encore noté(s) par tous les jurés : vérifiez avant de publier.</p><?php endif; ?>
+        <form method="post"><?= csrf_champ() ?><input type="hidden" name="action" value="publier"><button class="bouton bouton--petit" type="submit" <?= $classes ? '' : 'disabled' ?>>Publier les résultats sur le site</button></form>
+      <?php endif; ?>
+    </div>
     <p class="sans-impression"><button class="bouton bouton--clair bouton--petit" type="button" onclick="window.print()">Imprimer le classement</button></p>
     <p class="seulement-impression">Classement imprimé le <?= e(date('d/m/Y à H:i')) ?>.</p>
     <div class="tableau-defile">

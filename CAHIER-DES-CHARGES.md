@@ -91,6 +91,11 @@ Chaque story a ses critères d'acceptation : ce sont les tests qui valident la l
 **US16 · Garder une trace.** En tant qu'organisatrice, je veux télécharger la liste des inscrits et imprimer le classement, afin de travailler hors ligne et d'afficher les résultats.
 - Export CSV lisible dans Excel ; classement imprimable sans menus ni boutons. [17g]
 
+**US18 · Annoncer les résultats en ligne.** En tant qu'organisatrice, je veux publier le podium sur la page du concours quand je le décide, afin que participants et clients découvrent les lauréats.
+- Rien n'est visible avant que je clique sur « Publier les résultats sur le site » ; je peux les retirer à tout moment.
+- Le podium affiche les 3 premiers : prénom, initiale du nom, nom de la création. Aucune note, aucune coordonnée.
+- Une fois publié, un lien « Résultats » apparaît dans le menu. Le podium est figé à la publication et reste en ligne après la suppression des données. [17i]
+
 **US11 · Connaître l'usage de mes données.** En tant que visiteur, je veux savoir qui traite mes données et comment les faire supprimer.
 - Les pages Mentions légales et Données personnelles sont accessibles depuis chaque page. Les données sont supprimées 3 mois après le concours. [17]
 
@@ -135,7 +140,7 @@ Trois options ont été comparées. Les critères viennent de la cliente (budget
 | 2. Mise en ligne | Page, inscription, e-mail de confirmation, lien dans le menu WordPress | La gérante | 18/12/2026 |
 | 3. Test à blanc | 3 jurés notent 3 candidats fictifs dans la boutique, sur le wifi et en 4G | La gérante et la cheffe | 06/01/2027 |
 | 4. Rappel | Envoi automatique à 18 h (vérifier le journal) | La gérante | 08/01/2027 |
-| 5. Concours | Notation en direct, classement annoncé sur place | La gérante | 09/01/2027 |
+| 5. Concours | Notation en direct, classement annoncé sur place, podium publié sur le site | La gérante | 09/01/2027 |
 | 6. Clôture | Export des résultats, puis suppression des données | MBx Com | au plus tard le 09/04/2027 |
 
 ## 7. Après la livraison
@@ -145,7 +150,7 @@ Trois options ont été comparées. Les critères viennent de la cliente (budget
 **Maintenance évolutive** (ajouter une fonction, réutiliser l'outil pour un autre concours) : sur devis.
 
 **Après le concours**, trois options au choix de la cliente :
-1. **Archiver** : le site affiche les résultats et un message de remerciement, et les données personnelles sont supprimées au bout de 3 mois. C'est l'option recommandée.
+1. **Archiver** : le site affiche le podium publié et un message de remerciement, et les données personnelles sont supprimées au bout de 3 mois. C'est l'option recommandée.
 2. **Réutiliser** pour le concours suivant : remise à zéro de la base et nouvelles dates, sur devis.
 3. **Débrancher** : suppression du sous-domaine et du lien dans le menu WordPress.
 

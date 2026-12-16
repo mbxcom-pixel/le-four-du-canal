@@ -111,6 +111,22 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
     </div>
   </section>
 
+  <?php if (resultats_publies_le() && ($podium = podium_publie())): ?>
+  <section class="resultats" id="resultats" aria-labelledby="titre-resultats">
+    <h2 id="titre-resultats">Les résultats</h2>
+    <p>Le jury a goûté, délibéré et noté. Bravo aux lauréats, et merci à tous les amateurs qui ont fait le déplacement !</p>
+    <ol class="podium-public">
+      <?php foreach ($podium as $p): ?>
+        <li class="podium-public__place podium-public__place--<?= (int) $p['rang'] ?>">
+          <span class="podium-public__rang"><?= $p['rang'] === 1 ? '1<sup>er</sup> prix' : (int) $p['rang'] . '<sup>e</sup> prix' ?></span>
+          <strong class="podium-public__creation"><?= e($p['creation']) ?></strong>
+          <span class="podium-public__nom">par <?= e($p['nom']) ?></span>
+        </li>
+      <?php endforeach; ?>
+    </ol>
+  </section>
+  <?php endif; ?>
+
   <section class="places" aria-labelledby="titre-places">
     <h2 id="titre-places" class="places__titre">
       <?php if ($restantes > 0 && !inscriptions_closes_par_date()): ?>
@@ -133,7 +149,7 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
       <li><h3>Vous vous inscrivez</h3><p>Le formulaire ci-dessous prend deux minutes. Un e-mail confirme votre place et votre numéro.</p></li>
       <li><h3>Vous préparez chez vous</h3><p>Une galette entière, revisitée à votre façon : frangipane, pomme, chocolat, ou tout autre chose.</p></li>
       <li><h3>Vous l'apportez le <?= e(explode(',', $k['date_texte'])[0]) ?></h3><p>Rendez-vous à la boutique à 13 h 45. Un rappel vous est envoyé la veille.</p></li>
-      <li><h3>Le jury goûte et note</h3><p>Trois jurés, quatre critères. Le classement est annoncé sur place, le jour même.</p></li>
+      <li><h3>Le jury goûte et note</h3><p>Trois jurés, quatre critères. Le classement est annoncé sur place, le jour même, puis le podium est publié sur cette page.</p></li>
     </ol>
   </section>
 

@@ -22,12 +22,13 @@ bandeau_public();
       <tr><td>Téléphone</td><td>Joindre le candidat le jour du concours en cas d'imprévu</td></tr>
       <tr><td>Nom, description et allergènes de la création</td><td>Présenter la galette au jury et protéger les jurés allergiques</td></tr>
       <tr><td>Notes du jury</td><td>Établir le classement</td></tr>
+      <tr><td>Pour les 3 lauréats : prénom, initiale du nom et nom de la création</td><td>Annoncer les résultats sur la page du concours, sans aucune note ni coordonnée</td></tr>
       <tr><td>Accord pour être photographié(e), facultatif</td><td>Savoir si nous pouvons vous photographier pendant le concours et publier ces photos sur le site et les réseaux sociaux du Four du Canal</td></tr>
       <tr><td>Accord pour recevoir la lettre d'information, facultatif</td><td>Vous informer des prochains événements et concours, des nouveautés en boutique et des dernières créations du chef</td></tr>
     </tbody>
   </table>
   <p><strong>Base légale :</strong> votre consentement, donné en cochant la case du formulaire, et l'exécution du règlement du concours auquel vous vous inscrivez. Le droit à l'image repose sur un consentement distinct et facultatif : refuser ne change rien à votre inscription, et vous pouvez le retirer à tout moment. Les photos déjà publiées sont alors retirées. La lettre d'information repose, elle aussi, sur un consentement distinct et facultatif : chaque lettre contient un lien de désinscription en un clic.</p>
-  <p><strong>Durée :</strong> toutes ces données sont supprimées <?= e($k['conservation']) ?>, soit au plus tard le 9 avril 2027. Seule exception : si vous avez demandé la lettre d'information, vos prénom, nom et e-mail sont gardés pour l'envoyer, jusqu'à votre désinscription ou 3 ans sans aucun contact avec nous. Les journaux techniques du serveur (adresse IP, pages consultées) sont gardés par l'hébergeur pour la sécurité du site, 12 mois au plus.</p>
+  <p><strong>Durée :</strong> toutes ces données sont supprimées <?= e($k['conservation']) ?>, soit au plus tard le 9 avril 2027. Le podium publié (prénom, initiale du nom, nom de la création) reste affiché jusqu'au concours suivant ; un lauréat peut demander à tout moment d'en être retiré. Autre exception : si vous avez demandé la lettre d'information, vos prénom, nom et e-mail sont gardés pour l'envoyer, jusqu'à votre désinscription ou 3 ans sans aucun contact avec nous. Les journaux techniques du serveur (adresse IP, pages consultées) sont gardés par l'hébergeur pour la sécurité du site, 12 mois au plus.</p>
   <p>Seules les données utiles sont demandées. Les champs obligatoires sont signalés par un astérisque ; les allergènes sont facultatifs.</p>
 
   <h2>3. Qui reçoit vos données ?</h2>
