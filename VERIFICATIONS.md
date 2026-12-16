@@ -12,6 +12,7 @@
 | 6 | Le jury consulte ses fiches | Aucune adresse e-mail ni téléphone visible | Conforme : 0 occurrence d'adresse dans la page jury |
 | 7 | Le jury tente d'ouvrir l'espace organisation | Page de connexion organisation | Conforme |
 | 8 | Note hors limite (Goût = 12) | Refus avec message explicite | Conforme |
+| 8b | Demi-points saisis avec une virgule puis avec un point (4,5 et 4.5), puis 4,3 (remarque de Marie-Béatrix) | 4,5 et 4.5 enregistrés à l'identique ; 4,3 refusé ; consigne visible sur l'écran du jury | Conforme |
 | 9 | 3 jurés notent 3 candidats | Classement : candidat Goût 8, Aspect 7, Créativité 7,5, Thème 8 = 15,40 / 20 ; candidat non noté sans rang | Conforme (calcul vérifié à la main : 38,5 ÷ 5 × 2 = 15,4) |
 | 10 | Bouton « Envoyer le rappel » avec 4 inscrits | 4 rappels dans le journal, statut « simulé » | Conforme |
 | 17 | Pages légales et pied de page | 3 pages en 200, liens présents sur chaque page publique | Conforme |

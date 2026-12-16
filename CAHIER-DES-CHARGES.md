@@ -69,7 +69,8 @@ Chaque story a ses critères d'acceptation : ce sont les tests qui valident la l
 ### Application : jury et organisation
 
 **US7 · Noter sans calculer.** En tant que juré, je veux noter chaque galette sur téléphone ou tablette, afin de me concentrer sur la dégustation.
-- 4 critères notés sur 10 (demi-points acceptés). Le goût compte double.
+- 4 critères notés sur 10. Le goût compte double.
+- Les demi-points sont acceptés et l'écran le dit. On peut taper indifféremment 4,5 ou 4.5 ; une valeur comme 4,3 est refusée. [8b]
 - Ma note sur 20 s'affiche dès l'enregistrement, et je peux la corriger à tout moment.
 - Une note hors limite est refusée avec un message clair. [8]
 

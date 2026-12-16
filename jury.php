@@ -64,7 +64,7 @@ if (($_POST['action'] ?? '') === 'noter') {
     $ok = true;
     foreach (array_keys(CRITERES) as $cle) {
         $brut = str_replace(',', '.', trim((string) ($_POST[$cle] ?? '')));
-        if ($brut === '' || !is_numeric($brut) || $brut < 0 || $brut > 10) {
+        if ($brut === '' || !is_numeric($brut) || $brut < 0 || $brut > 10 || floor($brut * 2) != $brut * 2) {
             $ok = false;
         }
         $valeurs[$cle] = (float) $brut;
@@ -75,7 +75,7 @@ if (($_POST['action'] ?? '') === 'noter') {
     if (!$prenom) {
         $_SESSION['flash_erreur'] = 'Ce candidat n\'existe plus.';
     } elseif (!$ok) {
-        $_SESSION['flash_erreur'] = 'Note du n° ' . $id . ' non enregistrée : chaque critère doit être noté de 0 à 10 (demi-points acceptés, par exemple 7,5).';
+        $_SESSION['flash_erreur'] = 'Note du n° ' . $id . ' non enregistrée : chaque critère doit être noté de 0 à 10 (demi-points acceptés : 7,5 ou 7.5).';
     } else {
         db()->prepare('INSERT INTO notes (candidat_id, jure, gout, aspect, creativite, theme, modifie_le) VALUES (?,?,?,?,?,?,?)
                        ON CONFLICT(candidat_id, jure) DO UPDATE SET gout=excluded.gout, aspect=excluded.aspect, creativite=excluded.creativite, theme=excluded.theme, modifie_le=excluded.modifie_le')
@@ -114,7 +114,7 @@ entete('Espace jury · Le Four du Canal', 'page-outil');
 </header>
 <main class="outil">
   <h1>Vos fiches de notation</h1>
-  <p><?= count($mes_notes) ?> candidat(s) noté(s) sur <?= count($candidats) ?>. Notez chaque critère de 0 à 10 ; le goût compte double. Vous pouvez corriger une note à tout moment.</p>
+  <p><?= count($mes_notes) ?> candidat(s) noté(s) sur <?= count($candidats) ?>. Notez chaque critère de 0 à 10 ; les demi-points sont acceptés, avec une virgule ou un point (7,5 ou 7.5). Le goût compte double. Vous pouvez corriger une note à tout moment.</p>
   <?php if ($flash): ?><p class="flash" role="status"><?= e($flash) ?></p><?php endif; ?>
   <?php if ($flash_erreur): ?><p class="flash flash--erreur" role="alert"><?= e($flash_erreur) ?></p><?php endif; ?>
   <?php if (!$candidats): ?><p class="bloc">Aucun candidat inscrit pour l'instant.</p><?php endif; ?>
@@ -131,7 +131,7 @@ entete('Espace jury · Le Four du Canal', 'page-outil');
           <?php foreach (CRITERES as $cle => $crit): ?>
             <div>
               <label for="<?= $cle . $c['id'] ?>"><?= e($crit['libelle']) ?><?= $crit['coef'] > 1 ? ' (× ' . $crit['coef'] . ')' : '' ?></label>
-              <input type="text" inputmode="decimal" id="<?= $cle . $c['id'] ?>" name="<?= $cle ?>" value="<?= e(fr($n[$cle] ?? null)) ?>" required pattern="^(10|[0-9]([.,]5)?)$" placeholder="0 à 10">
+              <input type="text" inputmode="decimal" id="<?= $cle . $c['id'] ?>" name="<?= $cle ?>" value="<?= e(fr($n[$cle] ?? null)) ?>" required pattern="^(10([.,]0)?|[0-9]([.,][05])?)$" title="Une note de 0 à 10, demi-points acceptés : 7,5 ou 7.5" placeholder="ex. 7,5">
             </div>
           <?php endforeach; ?>
         </div>
