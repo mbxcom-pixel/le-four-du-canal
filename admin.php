@@ -25,7 +25,7 @@ if (role() !== 'organisatrice') {
     <main class="connexion">
       <p class="retour"><a href="./">Retour au site du concours</a></p>
       <h1>Espace organisation</h1>
-      <p>Réservé à la gérante du Four du Canal. Le jury a <a href="jury.php">son propre accès</a>.</p>
+      <p>Réservé à la gérante du Four du Canal.</p>
       <?php if (!empty($erreur_connexion)): ?><p class="flash flash--erreur" role="alert"><?= e($erreur_connexion) ?></p><?php endif; ?>
       <form method="post">
         <?= csrf_champ() ?>
@@ -36,7 +36,10 @@ if (role() !== 'organisatrice') {
         </div>
         <button class="bouton" type="submit">Se connecter</button>
       </form>
-      <p class="aide"><a href="./">Revenir à la page du concours</a></p>
+      <div class="acces-jury">
+        <p>Vous faites partie du jury ?</p>
+        <a class="bouton bouton--clair" href="jury.php">Aller à l'espace jury</a>
+      </div>
     </main>
     <?php
     pied();

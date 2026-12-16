@@ -173,3 +173,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 
 .connexion .retour { margin: 0 0 1.5rem; font-size: .95rem; }
 .lien-clair { color: #fff; }
+.acces-jury { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #C9D3D1; }
+.acces-jury p { margin: 0 0 .7rem; font-weight: 600; }
+a.bouton { display: inline-block; text-decoration: none; }

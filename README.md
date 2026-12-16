@@ -53,6 +53,7 @@ Le code a été produit par l'IA. Marie-Béatrix Fontaine a piloté, relu et tes
 | Éco-conception (non demandée) | Critère de l'examen | Page d'environ 65 Ko, aucun traceur, polices hébergées sur place, compression et cache, EcoIndex estimé à 87/100 (A) |
 | Survol des boutons clairs illisible | Défaut repéré en testant | Corrigé (contraste de 12,5:1), voir la vérification n° 19 |
 | Pas de retour rapide au site depuis l'espace jury | Repéré en testant | Lien « Retour au site » ajouté (vérification n° 20b) |
+| Accès jury peu visible sur l'écran de connexion organisation | Repéré en testant | Lien remplacé par un bouton « Aller à l'espace jury » (vérification n° 20c) |
 | E-mails fiables | La boîte d'envoi de l'hébergeur ne délivrait pas les messages | Passage par Brevo, puis test de réception réel (vérification n° 16) |
 
 ## RGPD, accessibilité et sobriété
