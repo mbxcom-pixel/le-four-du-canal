@@ -40,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($_POST['majeur'])) $erreurs['majeur'] = 'Le concours est réservé aux amateurs de 18 ans et plus.';
     if (empty($_POST['accord'])) $erreurs['accord'] = 'Cochez cette case pour valider votre inscription.';
     $photo = !empty($_POST['photo']) ? 1 : 0;
+    $newsletter = !empty($_POST['newsletter']) ? 1 : 0;
 
     if (!$erreurs) {
         $pdo = db();
@@ -53,8 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erreurs['general'] = raison_fermeture();
             $pdo->rollBack();
         } else {
-            $pdo->prepare('INSERT INTO candidats (prenom, nom, email, telephone, creation_nom, creation_description, allergenes, photo, jeton, cree_le) VALUES (?,?,?,?,?,?,?,?,?,?)')
-                ->execute([$v['prenom'], $v['nom'], $v['email'], $v['telephone'], $v['creation_nom'], $v['creation_description'], $v['allergenes'], $photo, $jeton = nouveau_jeton(), maintenant()]);
+            $pdo->prepare('INSERT INTO candidats (prenom, nom, email, telephone, creation_nom, creation_description, allergenes, photo, newsletter, jeton, cree_le) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+                ->execute([$v['prenom'], $v['nom'], $v['email'], $v['telephone'], $v['creation_nom'], $v['creation_description'], $v['allergenes'], $photo, $newsletter, $jeton = nouveau_jeton(), maintenant()]);
             $id = (int) $pdo->lastInsertId();
             $pdo->commit();
             [$sujet, $html] = email_confirmation(['id' => $id, 'jeton' => $jeton] + $v);
@@ -210,6 +211,11 @@ entete('Concours amateur : ' . $k['titre'] . ' · Le Four du Canal', 'page-publi
             <input type="checkbox" id="f-photo" name="photo" value="1" aria-describedby="f-photo-aide" <?= !empty($_POST['photo']) ? 'checked' : '' ?>>
             <label for="f-photo">J'accepte d'être photographié(e) pendant le concours, et que ces photos soient publiées sur le site et les réseaux sociaux du Four du Canal (facultatif).</label>
             <p class="aide" id="f-photo-aide">Sans votre accord, nous veillons à ne pas vous photographier. Vous pouvez changer d'avis à tout moment.</p>
+          </div>
+          <div class="case">
+            <input type="checkbox" id="f-newsletter" name="newsletter" value="1" aria-describedby="f-newsletter-aide" <?= !empty($_POST['newsletter']) ? 'checked' : '' ?>>
+            <label for="f-newsletter">Je souhaite recevoir la lettre d'information du Four du Canal : prochains événements et concours, nouveautés en boutique, dernières créations du chef (facultatif).</label>
+            <p class="aide" id="f-newsletter-aide">Sans rapport avec votre inscription au concours. Désinscription possible à tout moment, en un clic depuis chaque lettre.</p>
           </div>
         </fieldset>
         <button type="submit" class="bouton">Envoyer mon inscription</button>

@@ -98,12 +98,17 @@ Chaque story a ses critères d'acceptation : ce sont les tests qui valident la l
 - La case est facultative : ne pas la cocher n'empêche pas l'inscription.
 - L'organisatrice voit le choix de chaque inscrit (colonne « Photo ») et peut le modifier si le candidat change d'avis. [17d]
 
+**US17 · Rester informé, si je le souhaite.** En tant que candidat, je veux pouvoir m'abonner à la lettre d'information du Four du Canal, afin de connaître les prochains événements et concours, les nouveautés en boutique et les dernières créations du chef.
+- La case est facultative et décochée par défaut ; sa finalité est écrite à côté. Ne pas la cocher n'empêche pas l'inscription.
+- Le choix apparaît dans l'espace organisation (colonne « Lettre ») et dans l'export CSV, pour importer les abonnés dans l'outil d'envoi de la boutique. [17h]
+- Ces adresses sont gardées jusqu'à la désinscription, ou 3 ans sans contact (recommandation de la CNIL), et non supprimées 3 mois après le concours.
+
 **US12 · Utiliser le site sans obstacle.** En tant que personne naviguant au clavier ou avec un lecteur d'écran, je veux pouvoir m'inscrire comme tout le monde.
 - Le site respecte un lien d'évitement, des contrastes d'au moins 4,5:1 et des erreurs reliées aux champs. [18, 19]
 
 ## 4. Hors périmètre
 
-L'annonce des résultats par e-mail, le paiement, une liste d'attente, des comptes individuels par juré et la gestion des lots.
+L'annonce des résultats par e-mail, le paiement, une liste d'attente, des comptes individuels par juré, la gestion des lots et l'envoi de la lettre d'information elle-même (fait avec l'outil d'envoi de la boutique, à partir de l'export).
 
 ## 5. Pourquoi ces outils
 

@@ -79,6 +79,10 @@ function db(): PDO
     if (!in_array('photo', $colonnes, true)) {
         $pdo->exec('ALTER TABLE candidats ADD COLUMN photo INTEGER NOT NULL DEFAULT 0');
     }
+    // Migration : accord facultatif pour la lettre d'information (16/12/2026).
+    if (!in_array('newsletter', $colonnes, true)) {
+        $pdo->exec('ALTER TABLE candidats ADD COLUMN newsletter INTEGER NOT NULL DEFAULT 0');
+    }
     // Migration : pointage du jour J et lien de désistement (16/12/2026).
     if (!in_array('present', $colonnes, true)) {
         $pdo->exec('ALTER TABLE candidats ADD COLUMN present INTEGER');
