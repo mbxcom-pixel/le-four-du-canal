@@ -17,7 +17,7 @@ Une petite application web pour le premier concours amateur de la pâtisserie Le
 | Fonction | État | Détail |
 | --- | --- | --- |
 | Page du concours | Fonctionne | Date, lieu, thème, déroulé, critères du jury, règlement. Adaptée au mobile. |
-| Menu collant | Fonctionne | Toujours visible en haut : liens Déroulé, Jury, Règlement, Questions et bouton « S'inscrire ». Sur mobile, seul le bouton reste. |
+| Menu collant | Fonctionne | Toujours visible en haut : liens Déroulé, Jury, Règlement, Questions, lien discret « Espace organisation » (qui mène aussi à l'espace jury) et bouton « S'inscrire ». Sur mobile, seul le bouton reste. |
 | Questions fréquentes | Fonctionne | 9 questions dépliables, sans JavaScript. |
 | Compteur de places | Fonctionne | Une fève par place (20), mis à jour à chaque inscription. |
 | Inscription | Fonctionne | Contrôle des champs côté serveur, messages d'erreur sous chaque champ, valeurs conservées, message de confirmation à l'écran avec le numéro du candidat. |
@@ -60,6 +60,7 @@ Le code a été produit par l'IA. Marie-Béatrix Fontaine a piloté, relu et tes
 | Survol des boutons clairs illisible | Défaut repéré en testant | Corrigé (contraste de 12,5:1), voir la vérification n° 19 |
 | Pas de retour rapide au site depuis l'espace jury | Repéré en testant | Lien « Retour au site » ajouté (vérification n° 20b) |
 | Accès jury peu visible sur l'écran de connexion organisation | Repéré en testant | Lien remplacé par un bouton « Aller à l'espace jury » (vérification n° 20c) |
+| Accès organisation et jury depuis le menu | Idée en testant le menu collant | Lien « Espace organisation » ajouté au menu |
 | E-mails fiables | La boîte d'envoi de l'hébergeur ne délivrait pas les messages | Passage par Brevo, puis test de réception réel (vérification n° 16) |
 
 ## RGPD, accessibilité et sobriété

@@ -59,7 +59,7 @@ Les deux polices sont sous licence SIL Open Font License, au format WOFF2, et h�
 2. une aide facultative en gris ;
 3. un message d'erreur en cerise sous le champ, relié par `aria-describedby`.
 
-**Bandeau** : collant en haut de l'écran, fond canal, liens blancs en 600 et bouton doré « S'inscrire » (fond croûte, texte encre, 6,8:1). Sous 760 px, seuls le nom et le bouton restent.
+**Bandeau** : collant en haut de l'écran, fond canal, liens blancs en 600, lien « Espace organisation » plus discret (400, gris clair, séparé par un filet) et bouton doré « S'inscrire » (fond croûte, texte encre, 6,8:1). Sous 760 px, seuls le nom et le bouton restent.
 
 **Questions fréquentes** : éléments `details` dépliables, séparés par un filet gris, avec un triangle or lisible. Aucun JavaScript.
 

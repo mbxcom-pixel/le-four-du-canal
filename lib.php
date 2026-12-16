@@ -349,7 +349,7 @@ function entete(string $titre, string $classe = ''): void
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . e($titre) . '</title>'
         . '<link rel="icon" href="assets/feve.svg" type="image/svg+xml">'
-        . '<link rel="stylesheet" href="assets/style.css?v=4">'
+        . '<link rel="stylesheet" href="assets/style.css?v=5">'
         . '</head><body class="' . e($classe) . '">';
 }
 
@@ -360,6 +360,7 @@ function bandeau_public(): void
         . '<header class="bandeau"><a class="marque" href="./">Le Four du Canal</a>'
         . '<nav class="bandeau__nav" aria-label="Sections de la page">'
         . '<a href="./#deroule">Déroulé</a><a href="./#jury">Jury</a><a href="./#reglement">Règlement</a><a href="./#questions">Questions</a>'
+        . '<a class="bandeau__acces" href="admin.php">Espace organisation</a>'
         . '</nav>'
         . '<a class="bouton bouton--dore" href="./#inscription">S\'inscrire</a></header>';
 }
