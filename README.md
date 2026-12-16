@@ -41,7 +41,7 @@ Pourquoi Brevo : lors de la mise en ligne, les e-mails envoyés par la boîte de
 
 Ces règles sont des **hypothèses** de la note de cadrage, à confirmer avec la cliente.
 
-## Exigences ajoutées par la relecture humaine
+## Intervention humaine (human-in-the-loop)
 
 Le code a été produit par l'IA. Marie-Béatrix Fontaine a piloté, relu et testé, et a imposé des exigences que le brief ne demandait pas. Ces exigences anticipent les critères de l'examen final, pour prendre de bonnes habitudes dès maintenant :
 
